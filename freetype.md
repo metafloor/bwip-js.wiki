@@ -30,7 +30,7 @@ $ . emsdk_env.sh
 
 * Customize modules.cfg.  For bwip-js, I commented out everything that was not needed to render opentype fonts.  This was done to make the resulting JavaScript module as small as possible.  
 
-!!! TODO:  add link to modules.cfg file.
+[View file modules.cfg](https://github.com/metafloor/freetype-js/blob/master/modules.cfg)
 
 * Important next step.  You must empty the file `builds/exports.mk`:
 ```
@@ -56,7 +56,7 @@ BWIPJS.ft_advance= Module.cwrap("get_advance", 'number', []);
 
 * Separate functions are provided to get the glyph bitmap (which initializes the glyph slot struct with its corresponding metrics) and distinct functions for each metric.
 
-!!! TODO: add link to main.c
+[View file main.c](https://github.com/metafloor/freetype-js/blob/master/main.c)
 
 * The other issue to consider is how to include the OCR font files so freetype has access to them.  emscripten provides two options, either embedding the files in the compiled JavaScript, or demand loading them using XHR.  For this initial release, I chose to embed them.
 
