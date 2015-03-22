@@ -30,7 +30,9 @@ $ . emsdk_env.sh
 
 * Customize modules.cfg.  For bwip-js, I commented out everything that was not needed to render opentype fonts.  This was done to make the resulting JavaScript module as small as possible.  
 
-[View file modules.cfg](https://github.com/metafloor/freetype-js/blob/master/modules.cfg)
+    [View file modules.cfg](https://github.com/metafloor/freetype-js/blob/master/modules.cfg)
+
+    Comment lines beginning `#MRW` were added by the author.
 
 * Important next step.  You must empty the file `builds/exports.mk`:
 ```
@@ -41,7 +43,9 @@ $ . emsdk_env.sh
 # EOF
 ```
 
-* There are the glyph metrics plus the bitmap that we need to move between the freetype module and bwip-js.  Due to emscripten's architecture, this is not straightforward.  The best approach I have found is to create a `main.c` which initializes the freetype library and exports functions which we can call directly from JavaScript.
+* There are the glyph metrics plus the bitmap that we need to move between the freetype module and bwip-js.  Due to emscripten's architecture, this is not straightforward.  The best approach I have found is to create a `main.c` which initializes the freetype library and defines functions we can call directly from JavaScript.
+
+    [View file main.c](https://github.com/metafloor/freetype-js/blob/master/main.c)
 
 * From bwip.js, this is what the freetype interface looks like:
 ```
@@ -54,9 +58,7 @@ BWIPJS.ft_top    = Module.cwrap("get_top", 'number', []);
 BWIPJS.ft_advance= Module.cwrap("get_advance", 'number', []);
 ```
 
-* Separate functions are provided to get the glyph bitmap (which initializes the glyph slot struct with its corresponding metrics) and distinct functions for each metric.
-
-[View file main.c](https://github.com/metafloor/freetype-js/blob/master/main.c)
+* Separate functions are provided to get the glyph bitmap (which initializes the glyph slot struct with its corresponding metrics) and each glyph metric.
 
 * The other issue to consider is how to include the OCR font files so freetype has access to them.  emscripten provides two options, either embedding the files in the compiled JavaScript, or demand loading them using XHR.  For this initial release, I chose to embed them.
 
