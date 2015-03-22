@@ -72,13 +72,15 @@ $ emcc -O3 --embed-file OCRA.otf --embed-file OCRB.otf -s NO_EXIT_RUNTIME=1 \
   "_get_width","_get_height","_get_pitch","_get_advance"]' \
   main.o objs/.libs/libfreetype.so -o freetype.js
 ```
-* You may notice an extra glyph metric function in the above that is not currently used by bwip-js, ``get_pitch``.  This function is needed for working with monochrome bitmaps which bwip-js may use in the future for high-dpi barcodes.
-
 * You should now have two files in your working directory:
 ```
 freetype.js
 freetype.js.mem
 ```
 
-* To use these in a browser, include only ``freetype.js`` in a \<script\> tag.  The mem-file will be demand loaded.
+* To use in a browser, include only ``freetype.js`` in a \<script\> tag.  The mem-file will be demand loaded.  The test file `freetype.html` shows how to use the library:
+
+    [View file freetype.html](https://github.com/metafloor/freetype-js/blob/master/freetype.html)
+
+The files `freetype.js` and `freetype.js.mem` are also available in the [repository](https://github.com/metafloor/freetype-js).
 
