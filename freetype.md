@@ -75,7 +75,7 @@ $ emcc -O3 --embed-file OCRA.otf --embed-file OCRB.otf -s NO_EXIT_RUNTIME=1 \
 * You should now have two files in your working directory:
 ```
 freetype.js
-freetype.mem.js
+freetype.js.mem
 ```
 
 * To use these in a browser, include only ``freetype.js`` in a \<script\> tag.  The mem-file will be demand loaded.
