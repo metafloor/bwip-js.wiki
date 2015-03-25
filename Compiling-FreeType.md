@@ -1,8 +1,8 @@
-## Compiling freetype with emscripten
+* Any version of linux should work, although I have only tested this on 32-bit lubuntu.
 
-* From Windows, use a pre-built 32-bit lubuntu (13.10) vmplayer.  I would not recommend trying to compile freetype directly from windows.  There are too many unix-y things about the freetype compilation process that emscripten will likely have trouble with.
+* From Windows, use a pre-built VMware Player for 32-bit lubuntu.  I would not recommend trying to compile freetype directly from Windows.  There are too many unix-y things about the freetype compilation process that emscripten will likely have trouble with.
 
-* Update lubuntu with the required build dependencies:
+* Update linux with the required build dependencies:
     ```
     $ sudo apt-get install git
     $ sudo apt-get install default-jre
@@ -49,7 +49,7 @@
 
 * From bwip.js, this is what the freetype interface looks like:
     ```
-    // FreeType interface
+    BWIPJS.ft_lookup = Module.cwrap("find_font", 'number', ['string']);
     BWIPJS.ft_bitmap = Module.cwrap("get_bitmap", 'number', ['number','number','number']);
     BWIPJS.ft_width  = Module.cwrap("get_width", 'number', []);
     BWIPJS.ft_height = Module.cwrap("get_height", 'number', []);
@@ -60,7 +60,7 @@
 
 * Separate functions are provided to get the glyph bitmap (which initializes the glyph slot struct with its corresponding metrics) and each glyph metric.
 
-* The other issue to consider is how to include the OCR font files so freetype has access to them.  emscripten provides two options, either embedding the files in the compiled JavaScript, or demand loading them using XHR.  For this initial release, I chose to embed them.
+* Another issue to consider is how to include the OCR font files so freetype has access to them.  emscripten provides two options, either embedding the files in the compiled JavaScript, or demand loading them using XHR.  For this initial release, I chose to embed them.
 
 * Build freetype with emscripten and compile in main.c:
     ```
