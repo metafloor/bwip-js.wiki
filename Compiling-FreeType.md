@@ -68,8 +68,8 @@
     $ emmake make
     $ emcc -I ./include -o main.o main.c
     $ emcc -O3 --embed-file OCRA.otf --embed-file OCRB.otf -s NO_EXIT_RUNTIME=1 \
-      -s EXPORTED_FUNCTIONS='["_main","_get_bitmap","_get_left","_get_top", \
-      "_get_width","_get_height","_get_pitch","_get_advance"]' \
+      -s EXPORTED_FUNCTIONS='["_main","_load_font","_find_font","_get_bitmap",\
+      "_get_left","_get_top","_get_width","_get_height","_get_pitch","_get_advance"]' \
       main.o objs/.libs/libfreetype.so -o freetype.js
     ```
 * You should now have two files in your working directory:
