@@ -84,3 +84,4 @@
 
     The files `freetype.js` and `freetype.js.mem` are also available in the [repository](https://github.com/metafloor/freetype-js).
 
+* `freetype.html` also demonstrates how to load your own fonts.  See the [wiki page](https://github.com/metafloor/bwip-js/wiki/Using-Your-Own-Fonts) for more details.
