@@ -24,7 +24,7 @@ The FreeType library compiled for bwip-js allows for both loading and unloading 
     ```
 
     * `fontname` is the name of the font, as it will be known to the PostScript emulation.  It should contain
-    only alphanumeric characters and dashes, for example `OCR-B`.
+    only alphanumeric characters and dashes, for example `OCR-B`.  Font names are case insensitive.
     * `fontfile` is the file name to use in the emscripten file system.  In the code above, the files are always
     placed in the `/` root directory.
     * `sizemult` is a font size multiplier to make the font fit better with the hard-coded font metrics in
