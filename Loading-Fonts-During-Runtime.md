@@ -27,7 +27,7 @@ The FreeType library compiled for bwip-js allows for both loading and unloading 
     only alphanumeric characters and dashes, for example `OCR-B`.
     * `fontfile` is the file name to use in the emscripten file system.  In the code above, the files are always
     placed in the `/` root directory.
-    * `sizemult` is a font size muliplier to make the font fit better with the hard-coded font metrics in
+    * `sizemult` is a font size multiplier to make the font fit better with the hard-coded font metrics in
     BWIPP.  BWIPP uses Courier as its default font (Helvetica for the UPC/EAN symbologies), which is a shorter
     font than most.  The fonts you use may need to be increased or decreased in size to provide better fit.
     A `sizemult` of 100 mean 100%.
