@@ -1,8 +1,10 @@
 The FreeType library was compiled to allow run-time loading of OpenType fonts.  (TrueType fonts may work but are untested.)  The following discussion is specific to browser usage, but the general procedure should also apply to server-side JavaScript.
 
-* Emscripten provides built-in preloading of files into its virtual file system.  It is also possible to do it later in the execution stage, but the complexity goes way up.
+* Emscripten provides built-in preloading of files into its virtual file system.  This feature automatically delays the main initialization of emscripten/freetype while waiting for the files to be retrieved from the server.  It is a convenient feature that makes working with asynchronous file loading a lot easier.
 
-* You must execute the following code prior to loading `freetype.js`.  This code block was taken from the bwip-js file `demo.html`:
+* It is also possible to load files after initialization.  This [wiki page](https://github.com/metafloor/bwip-js/wiki/Loading-Fonts-During-Runtime) describes the process.
+
+* To preload files, you must execute the following code prior to loading `freetype.js`.  This code block was taken from the bwip-js file `demo.html`:
 
     ```html
     <script type="text/javascript">
