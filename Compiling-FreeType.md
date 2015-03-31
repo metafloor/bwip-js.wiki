@@ -28,19 +28,40 @@
 
 * `cd ~/freetype-2.5.5`
 
-* Customize modules.cfg.  For bwip-js, I commented out everything that was not needed to render opentype fonts.  This was done to make the resulting JavaScript module as small as possible.  
+* Customize modules.cfg.  For bwip-js, I commented out everything that was not needed to render OpenType and TrueType fonts.  This was done to make the resulting JavaScript module as small as possible.  
 
     [View file modules.cfg](https://github.com/metafloor/freetype-js/blob/master/modules.cfg)
 
     Comment lines beginning `#MRW` were added by the author.
 
-* Important next step.  You must empty the file `builds/exports.mk`:
+* Next, you must empty the file `builds/exports.mk`:
     ```
     #
     # FreeType 2 exports sub-Makefile
     #
     
     # EOF 
+    ```
+
+* Emscripten maintains tables of function pointers which are indexed both by return type and their parameter types.
+The FreeType hinting code casts functions returning `int` to functions returning `void`, which causes a function-not-found exception when working with certain fonts.  You must make the following change to `src/autofit/aftypes.h`:
+
+    ```
+    typedef int
+    (*AF_WritingSystem_ApplyHintsFunc)( AF_GlyphHints    hints,
+                                        FT_Outline*      outline,
+                                        AF_StyleMetrics  metrics );
+    ```
+
+    > The `void` return type must be changed to `int` as shown above.
+
+* By default, FreeType links in `zlib` and `gzip` to handle fonts compressed for the X-Windows system. 
+Those dependencies cause link-time issues for Emscripten.  Disable by commenting out the following directives
+in `include/config/ftoption.h`:
+
+    ```
+    /* #define FT_CONFIG_OPTION_USE_LZW */
+    /* #define FT_CONFIG_OPTION_USE_ZLIB */
     ```
 
 * There are the glyph metrics plus the bitmap that we need to move between the freetype module and bwip-js.  Due to emscripten's architecture, this is not straightforward.  The best approach I have found is to create a `main.c` which initializes the freetype library and defines functions we can call directly from JavaScript.
