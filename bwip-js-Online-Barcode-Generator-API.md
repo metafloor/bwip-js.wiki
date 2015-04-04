@@ -59,7 +59,7 @@ From within an HTML document, you can use the API anywhere you can specify an im
 
 ```
 <img alt="Barcoded value 1234567890"
-     src="api-bwipjs.rhcloud.com/?bcid=code128&text=1234567890&includetext">
+     src="http://api-bwipjs.rhcloud.com/?bcid=code128&text=1234567890&includetext">
 ```
 
 When used from a server, you must initiate an HTTP GET request.  The HTTP response will be either status 200 with `Content-Type: image/png` or status 4XX with `Content-Type: text/plain` when an error occurs.  The returned text will give an indication of what went wrong.  Your client should also be prepared to handle an HTTP 302 or 307 redirect. 
