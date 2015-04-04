@@ -40,7 +40,7 @@ http://api-bwipjs.rhcloud.com/?bcid=code128&text=AB1234567890&scale=3&rotate=I&i
 
 ## BWIPP Parameters
 
-BWIPP has two types of options, boolean and valued.  Boolean parameters take no value; their presence in the URL specifies enabled/true.  Valued parameters must be followed by an equals-sign (no spaces) and the value.   The value must be properly URL-encoded.
+BWIPP has two types of options, boolean and valued.  Boolean parameters take no value; their presence in the URL specifies enabled/true.  Valued parameters must be followed by an equals-sign (no spaces) and the value.   The value string must be URL-encoded.
 
 The following is an example of rendering a `code128` barcode using the BWIPP `parsefnc` boolean option and specifying alternate text to appear below the barcode:
 
@@ -48,8 +48,8 @@ The following is an example of rendering a `code128` barcode using the BWIPP `pa
 http://api-bwipjs.rhcloud.com/?bcid=code128&text=%5EFNC1011234567890&parsefnc&alttext=%2801%291234567890
 ```
 
-The `%5E` at the start of the `text=` parameter URL-encodes the `^` ASCII caret.  BWIPP uses `^` to indicate control words and other values unique to each type of barcode.
-The `alttext`, in human-readable form is `(01)1234567890` where the parentheses were URL-encoded.  In JavaScript, use the `encodeURIComponent()` global method to encode the value string of any URL parameter.
+The `%5E` at the start of the `text=` parameter is the `^` ASCII caret, URL-encoded.  BWIPP uses `^` to indicate control words and other values unique to each type of barcode.
+The `alttext`, in human-readable form is `(01)1234567890` where the parentheses were URL-encoded.  In JavaScript, use the `encodeURIComponent()` global method to encode the value string of any parameter.
 
 You will need to consult the [BWIPP documentation](https://github.com/bwipp/postscriptbarcode/wiki) to understand what parameters are available for each barcode type.
 
