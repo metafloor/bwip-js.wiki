@@ -30,7 +30,7 @@ The remaining parameters can be broken into two groups, bwip-js parameters and B
     * `L` : Counter-clockwise 90 degree rotation.
     * `I` : Inverted 180 degree rotation.
 
-- `monochrome` : Sets the barcode fonts to render in monochrome.  The default is 256-level gray-scale anti-aliased.  Currently not implemented.
+- `monochrome` : Sets the image text to render in monochrome.  The default is 256-level gray-scale anti-aliased.  Currently not implemented.
 
 For example, to render a `code128` barcode at 3x scale with inverted orientation:
 
