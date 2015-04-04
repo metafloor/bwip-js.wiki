@@ -5,7 +5,7 @@ The features of the online API are identical to the features available in the `n
 The API is accessed using the URL:  `http://api-bwipjs.rhcloud.com/`
 
 Only HTTP GET requests with parameters specified in the URL query string are valid.  
-The only required parameters are the barcode type and value to encode, using the `bcid` and `text` parameter names:
+The only required parameters are the barcode type and value to encode, using the `bcid` and `text` parameters:
 
 ```
 http://api-bwipjs.rhcloud.com/?bcid=code128&text=1234567890
@@ -25,7 +25,7 @@ The remaining parameters can be broken into two groups, bwip-js parameters and B
 
 - `rotate` : Allows rotating the image to one of the four orthogonal orientations:
 
-    * `N` : The normal unrotated orientation.  This is the default.
+    * `N` : Normal (not rotated).  This is the default.
     * `R` : Clockwise 90 degree rotation.
     * `L` : Counter-clockwise 90 degree rotation.
     * `I` : Inverted 180 degree rotation.
