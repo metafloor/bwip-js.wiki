@@ -7,7 +7,7 @@ into a different environment, it involves the following steps:
 * Implement two host-specific interfaces.
 * Create a BWIPJS instance and make a barcode.
 
-Loading `freetype.js` and `bwip.js` into your JavaScript environment tends to be very platform specific.  If you are working with a CommonJS architecture, then you will likely need to implement a runtime JavaScript loader.  The `bwip-js` file gives an example implementation for node-js.
+Loading `freetype.js` and `bwip.js` into your JavaScript environment tends to be very platform specific.  If you are working with a CommonJS architecture, then you will likely need to implement a runtime JavaScript loader.  The `node-bwipjs` file gives an example implementation for node-js.
 
 After the two modules are loaded, you must implement two interfaces:
  * Load and execute bwip-js files on demand.  Many of the encoders rely on additional/secondary encoders.  These dependencies are implemented in the PostScript cross-compile as on-demand loading.  Your host implementation must be able to load and execute bwip-js files after the primary encoder has been invoked.
