@@ -1,5 +1,9 @@
 The FreeType library compiled for bwip-js allows for both loading and unloading of fonts during runtime.  This functionality is essentially the same as [preloading fonts](https://github.com/metafloor/bwip-js/wiki/Preloading-Fonts-Into-FreeType), but gives you the flexibility to load (and unload) fonts at any time.
 
+If you are using the bwip-js node module, the font interface is already defined for you.  See the node.js section on the [bwip-js home page](http://metafloor.github.io/bwip-js) for details.
+
+If you are integrating bwip-js into a non-node.js environment, the following details should be of use:
+
 * The bwip-js wrapper around FreeType supports a maximum of ten fonts, but two of them are always reserved for the OCR-A and OCR-B fonts.  So your application code can load up to eight additional fonts.
 
 * Loading a font is done in two steps.
