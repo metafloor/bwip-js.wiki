@@ -1,6 +1,6 @@
 The bwip-js online API is hosted by [OpenShift](https://www.openshift.com/) using a node.js application.  You can use this API to dynamically generate barcode images from anywhere on the web.  The returned image is in PNG format.
 
-The online API is implemented by the `bwip-js` module provided in the [main repository](https://github.com/metafloor/bwip-js), so if you are running a node server, you can implement the same functionality on your local systems.
+The online API is implemented by the `node-bwipjs` module provided in the [main repository](https://github.com/metafloor/bwip-js), so if you are running a node server, you can implement the same functionality on your local systems.
 
 The API is accessed using the URL:  `http://api-bwipjs.rhcloud.com/`
 
