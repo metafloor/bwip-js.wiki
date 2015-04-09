@@ -1,5 +1,5 @@
 The files included in the repository provide ready-to-use examples of
-bwip-js in the browser and in node-js.  If you would like to integrate bwip-js
+bwip-js in the browser and in Node.js.  If you would like to integrate bwip-js
 into a different environment, it involves the following steps:
 
 * Load the FreeType library.  The library module must load before `bwip.js`.
@@ -7,13 +7,13 @@ into a different environment, it involves the following steps:
 * Implement two host-specific interfaces.
 * Create a BWIPJS instance and make a barcode.
 
-Loading `freetype.js` and `bwip.js` into your JavaScript environment tends to be very platform specific.  If you are working with a CommonJS architecture, then you will likely need to implement a runtime JavaScript loader.  The `node-bwipjs` file gives an example implementation for node-js.
+Loading `freetype.js` and `bwip.js` into your JavaScript environment tends to be very platform specific.  If you are working with a CommonJS architecture, then you will likely need to implement a runtime JavaScript loader.  The `node-bwipjs` file gives an example implementation for Node.js.
 
 After the two modules are loaded, you must implement two interfaces:
  * Load and execute bwip-js files on demand.  Many of the encoders rely on additional/secondary encoders.  These dependencies are implemented in the PostScript cross-compile as on-demand loading.  Your host implementation must be able to load and execute bwip-js files after the primary encoder has been invoked.
  * Provide a bitmap graphics interface.  One gotcha here is that you won't know the size of the bitmap until after the encoders have run.  To make it more interesting, you will routinely see negative values for the `x,y` coordinates.  Therefore, creating a barcode image is always a two step process.  First run the encoder/renderer and record each pixel's coordinates, along with the min/max values for x and y.  Once the encoder has returned, you can determine the bitmap dimensions and render the final image.
 
-Also to keep in mind is that typical graphics environments (HTML canvas, PHP GD, etc.) set their origin (0,0) to the upper left-hand corner.  PostScript uses a page-up orientation and the origin is in the lower left-hand corner.  Since bwip-js implements a direct mapping to the PostScript graphics primitives, the coordinates your bitmap implementation will see have an origin set in the lower left-hand corner.  See the files `lib/canvas.js` and `bwip-js` for bitmap implementations that convert between the two origin conventions.
+Also to keep in mind is that typical graphics environments (HTML canvas, PHP GD, etc.) set their origin (0,0) to the upper left-hand corner.  PostScript uses a page-up orientation and the origin is in the lower left-hand corner.  Since bwip-js implements a direct mapping to the PostScript graphics primitives, the coordinates your bitmap implementation will see have an origin set in the lower left-hand corner.  See the files `lib/canvas.js` and `node-bwipjs` for bitmap implementations that convert between the two origin conventions.
 
 Below are the function and object prototypes for the interfaces to implement:
 
