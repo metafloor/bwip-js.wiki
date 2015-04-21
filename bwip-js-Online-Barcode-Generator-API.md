@@ -30,7 +30,7 @@ The remaining parameters can be broken into two groups, bwip-js parameters and B
     * `L` : Counter-clockwise 90 degree rotation.
     * `I` : Inverted 180 degree rotation.
 
-- `monochrome` : Sets the image text to render in monochrome.  The default is 256-level gray-scale anti-aliased.  Currently not implemented.
+- `monochrome` : Sets the image text to render in monochrome.  The default is 256-level gray-scale anti-aliased.
 
 For example, to render a `code128` barcode at 3x scale with inverted orientation and displaying the text (a BWIPP-specific option):
 
@@ -62,7 +62,7 @@ From within an HTML document, you can use the API anywhere you can specify an im
      src="http://api-bwipjs.rhcloud.com/?bcid=code128&text=1234567890&includetext">
 ```
 
-When used from a server, you must initiate an HTTP GET request.  The HTTP response will be either status 200 with `Content-Type: image/png` or status 4XX with `Content-Type: text/plain` when an error occurs.  The returned text will give an indication of what went wrong.  Your client should also be prepared to handle an HTTP 302 or 307 redirect. 
+When used from a server, you must initiate an HTTP GET request.  The HTTP response will be either status 200 with `Content-Type: image/png` or status 4XX with `Content-Type: text/plain` when an error occurs.  The returned text will give an indication of what went wrong.  Your client should also be prepared to handle HTTP 302 and 307 redirects. 
 
 
 
