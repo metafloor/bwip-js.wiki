@@ -41,24 +41,24 @@ The following is a summary of the bar code types that support a variable module 
 | Symbology                      | Ratio Range<br>(X value) | Wide Width | Bar/Space<br>Defaults* | Default Ratio |
 |--------------------------------|:-----------:|:----------:|:-------:|:-------:|
 | Code 2 of 5                    | 2 - 4.5     | 3          | 1       |  1:3    |
-| &nbsp;&nbsp;&nbsp; IATA 2 of 5 (code2of5)         |
-| &nbsp;&nbsp;&nbsp; Industrial 2 of 5 (code2of5)   |
-| &nbsp;&nbsp;&nbsp; COOP 2 of 5 (code2of5)         |
-| &nbsp;&nbsp;&nbsp; Datalogic 2 of 5 (code2of5)    |
-| &nbsp;&nbsp;&nbsp; Matrix 2 of 5 (code2of5)       |
+| &nbsp;&nbsp;&nbsp;IATA 2 of 5         |
+| &nbsp;&nbsp;&nbsp;Industrial 2 of 5   |
+| &nbsp;&nbsp;&nbsp;COOP 2 of 5         |
+| &nbsp;&nbsp;&nbsp;Datalogic 2 of 5    |
+| &nbsp;&nbsp;&nbsp;Matrix 2 of 5       |
 | Interleaved 2 of 5             | 2 - 3       | 2          | 2       | 1:3     |
-| &nbsp;&nbsp;&nbsp; ITF 14 (interleaved2of5)       |
-| &nbsp;&nbsp;&nbsp; DP Identcode (interleaved2of5) |
-| &nbsp;&nbsp;&nbsp; DP Leitcode (interleaved2of5)  |
+| &nbsp;&nbsp;&nbsp;ITF 14       |
+| &nbsp;&nbsp;&nbsp;DP Identcode |
+| &nbsp;&nbsp;&nbsp;DP Leitcode  |
 | Code 39                        | 2 - 3       | 3          | 1       | 1:3     |
-| &nbsp;&nbsp;&nbsp; Code 39 Extended (code39)      |
-| &nbsp;&nbsp;&nbsp; Italian Pharmacode / Code 32 (code39) |
-| &nbsp;&nbsp;&nbsp; HIBC Code 39 (code39)          |
-| &nbsp;&nbsp;&nbsp; Pharmazentralnummer / PZN (code39) |
+| &nbsp;&nbsp;&nbsp;Code 39 Extended      |
+| &nbsp;&nbsp;&nbsp;Italian&nbsp;Pharmacode/Code&nbsp;32 |
+| &nbsp;&nbsp;&nbsp;HIBC Code 39          |
+| &nbsp;&nbsp;&nbsp;Pharmazentralnummer&nbsp;(PZN) |
 | Code 11                        | 2.25 - 3.5  | 3          | 1       | 1:3     |
 | (Rationalized) Codabar         | 2 - 3       | 3          | 1       | 1:3     |
 | Telepen                        | 2 - 3       | 3          | 1       | 1:3     |
-| &nbsp;&nbsp;&nbsp; Telepen Numeric (telepen)      |
+| &nbsp;&nbsp;&nbsp; Telepen Numeric      |
 | MSI Modified Plessey           | 2 - 3       | 2          | 1       | 1:2     |
 
 \* The Bar/Space Defaults column shows the default values used for the `barratio` and `spaceratio` options.
