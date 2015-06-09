@@ -55,7 +55,7 @@ The following is a summary of the bar code types that support a variable module 
 | &nbsp;&nbsp;&nbsp;Italian&nbsp;Pharmacode/Code&nbsp;32 |
 | &nbsp;&nbsp;&nbsp;HIBC Code 39          |
 | &nbsp;&nbsp;&nbsp;Pharmazentralnummer&nbsp;(PZN) |
-| Code 11                        | 2.25 - 3.5  | 3          | 1       | 1:3     |
+| Code 11                        | 2.25&nbsp;-&nbsp;3.5  | 3          | 1       | 1:3     |
 | (Rationalized) Codabar         | 2 - 3       | 3          | 1       | 1:3     |
 | Telepen                        | 2 - 3       | 3          | 1       | 1:3     |
 | &nbsp;&nbsp;&nbsp; Telepen Numeric      |
