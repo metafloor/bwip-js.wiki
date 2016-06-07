@@ -3,7 +3,7 @@ potential to optimize using post-processing passes.
 
 ## push-if-pop pattern
 
-This pattern is seen when an `if` operator is emitted.  Because of the execution branching, all trace state must be flushed prior to the if-conditional.  This leads to the following pattern:
+This pattern is seen when an `if` operator is emitted.  Because of the execution branch, all trace state must be flushed prior to the if-conditional.  This leads to the following pattern:
 
 ```javascript
 var _2Y = $get($1.encs, $1.j); /*2570*/
@@ -14,7 +14,7 @@ if ($eq($type(_2Y), "stringtype")) { /*2570*/
 }
 ```
 
-The `$j++` on the second line inhibits var-elimination, which is actually beneficial here.  We can deduce that the push-expression on the second line can be eliminated and the `_2Y` temp-variable can be directly substituted into the `$k[--$j]` pop-expression on the forth line.  This leads to the code:
+The `$j++` on the second line inhibits var-elimination, which is actually beneficial here.  We can deduce that the push-expression on the second line can be eliminated and the `_2Y` temp-variable can be directly substituted for the `$k[--$j]` pop-expression on the forth line.  This leads to the code:
 
 ```javascript
 var _2Y = $get($1.encs, $1.j); /*2570*/
@@ -32,6 +32,8 @@ if ($eq($type(_2Y), "stringtype")) { /*2570*/
    $k[$j++] = $get(_2Y, 0); /*2570*/
 }
 ```
+
+This optimization is both a performance and code-size win.
 
 ## ifelse-push-pop pattern
 
