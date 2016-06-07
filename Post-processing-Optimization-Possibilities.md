@@ -43,7 +43,6 @@ if ($ne($type(_5p), "arraytype")) { /*2699*/
    $k[$j++] = _5t; /*2697*/
 } else { /*2699*/
    $aload($k[--$j]); /*2699*/
-   $j--; /*2699*/
    var _5v = $k[--$j]; /*2699*/
    var _5w = $k[--$j]; /*2699*/
    $k[$j++] = (_5v - 48) + ((_5w - 48) * 10); /*2699*/
@@ -59,7 +58,6 @@ if ($ne($type(_5p), "arraytype")) { /*2699*/
    var __T = $get($1.setc, _5p); /*2697*/
 } else { /*2699*/
    $aload(_5p); /*2699*/
-   $j--; /*2699*/
    var _5v = $k[--$j]; /*2699*/
    var _5w = $k[--$j]; /*2699*/
    var __T = (_5v - 48) + ((_5w - 48) * 10); /*2699*/
@@ -68,7 +66,7 @@ $put($1.cws, $1.j, __T); /*2701*/
 ```
 This optimization is both a performance and code-size win.
 
-Future investigation:  The `aload` followed by a series of pops is a common pattern used to load a small parameter set onto the stack and then into temp-variables.  With proper constraints and array-index tracking, we could replace the `aload` with the direct var assignments:
+Future investigation:  `aload` followed by a series of pops is a common pattern used to load a small parameter set onto the stack and then into temp-variables.  With proper constraints and array-index tracking, we could replace the `aload` with the direct var assignments:
 
 ```javascript
    var _5v = _5p[1]; /*2699*/
