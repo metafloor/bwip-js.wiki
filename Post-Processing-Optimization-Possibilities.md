@@ -110,7 +110,6 @@ Common code seen for building arrays on the operand stack:
 $k[$j++] = "msgtmp"; /*2657*/
 $k[$j++] = Infinity; /*2657*/
 $aload($1.msgtmp); /*2657*/
-$j--; /*2657*/
 $k[$j++] = $1.fn4; /*2657*/
 var _56 = $a(); /*2657*/
 $1[$k[--$j]] = _56; /*2657*/
@@ -126,7 +125,6 @@ Those constraints would result in:
 ```javascript
 $k[$j++] = Infinity; /*2657*/
 $aload($1.msgtmp); /*2657*/
-$j--; /*2657*/
 $k[$j++] = $1.fn4; /*2657*/
 var _56 = $a(); /*2657*/
 $1.msgtmp = _56; /*2657*/
