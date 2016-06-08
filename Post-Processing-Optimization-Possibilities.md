@@ -136,4 +136,51 @@ A subsequent var-elimination pass would eliminate the `_56` temp-variable and as
 
 This is primarily a code-size optimization.
 
+## unused variables pattern
 
+Unused variables are created due to a series of `exch`, `pop` and `roll` operators followed by a trace stack flush:
+
+```javascript
+$astore($a($counttomark())); /*15204*/
+var _BZ = $k[--$j]; /*15204*/
+var _Ba = $k[--$j]; /*15204*/
+$k[$j++] = _BZ; /*15204*/
+```
+
+The `_Ba` variable is unused and can be eliminated as:
+
+```javascript
+$astore($a($counttomark())); /*15204*/
+var _BZ = $k[--$j]; /*15204*/
+$j--;
+$k[$j++] = _BZ; /*15204*/
+```
+
+A further optimization could eliminate the `$j--` followed by the `$j++`, leaving just:
+
+```javascript
+$astore($a($counttomark())); /*15204*/
+var _BZ = $k[--$j]; /*15204*/
+$k[$j-1] = _BZ; /*15204*/
+```
+
+Another unused variable example:
+
+```javascript
+$astore($a($counttomark() - 1)); /*12357*/
+var _6y = $k[--$j]; /*12357*/
+var _6z = $k[--$j]; /*12357*/
+var _70 = $k[--$j]; /*12357*/
+$put($1.rowbits, $1.i, _6y); /*12358*/
+```
+
+Both the `_6z` and `_70` are unused and could be eliminated as:
+
+```javascript
+$astore($a($counttomark() - 1)); /*12357*/
+var _6y = $k[--$j]; /*12357*/
+$j-=2;
+$put($1.rowbits, $1.i, _6y); /*12358*/
+```
+
+This optimization would need to duplicate the pop-merging logic in `psc.js`.
