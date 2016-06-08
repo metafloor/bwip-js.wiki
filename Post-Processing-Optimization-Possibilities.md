@@ -136,7 +136,7 @@ This is primarily a code-size optimization.
 
 ## unused variables pattern
 
-Unused variables are created due to a series of `exch`, `pop` and `roll` operators followed by a trace stack flush:
+Unused variables are created due to a series of `exch`, `pop`, `copy` and/or `roll` operators followed by a trace stack flush:
 
 ```javascript
 $astore($a($counttomark())); /*15204*/
@@ -162,6 +162,8 @@ var _BZ = $k[--$j]; /*15204*/
 $k[$j-1] = _BZ; /*15204*/
 ```
 
+That optimization could be rolled into the pop-push pattern below.
+
 Another unused variable example:
 
 ```javascript
@@ -182,3 +184,23 @@ $put($1.rowbits, $1.i, _6y); /*12358*/
 ```
 
 This optimization would need to duplicate the pop-merging logic in `psc.js`.
+
+## pop-push pattern
+
+This is often seen inside loops where the code pops the loop value, then pushes an altered value.
+
+```
+$forall($1.row, function() { /*6349*/
+   var _IE = $k[--$j]; /*6349*/
+   $k[$j++] = 1 - _IE; /*6349*/
+}) /*6349*/
+```
+
+This could be handled by var-elimination but there are too many operand stack side-effects to be safe to implement in that pass.  The temp variable can be anywhere in the expression but must occur only once.  The optimized code will be:
+
+```
+$forall($1.row, function() { /*6349*/
+   $k[$j-1] = 1 - $k[$j-1]; /*6349*/
+}) /*6349*/
+```
+
