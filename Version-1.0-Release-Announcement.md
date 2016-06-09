@@ -11,9 +11,9 @@ Overall run times for the benchmark were as follows:
 - version 0.16:  712.9 seconds
 - version 1.0:  76.7 seconds
 
-The first table is sorted slowest to fastest for each version.  
+The first table is sorted slowest to fastest for each version.  The `msecs` columns show the average time required to generate one bar code.  These times may not correspond to what you experience as the benchmark is designed to push the encoders and generates bar codes that contain more data than typical.
 
-| version 0.16 | msecs/per |  | version 1.0 | msecs/per |
+| version 0.16 | msecs |  | version 1.0 | msecs |
 | :---  | ---: | --- | :---  | ---: |
 | qrcode | 996 |    | qrcode | 51 |
 | hanxin | 536 |    | code39 | 41 |
