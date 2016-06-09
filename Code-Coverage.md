@@ -172,7 +172,8 @@ you would enter in the bwipjs demo:
 run <encoder> "<barcode text>" "<options>"
 ```
 
-Then click on the encoder link in the table above.  That takes you to the
+Then click on the encoder link in the table above.  (Links are broken until v1.0 is released and master is updated.)
+That takes you to the
 code coverage map for the encoder.  Black text has been covered.  Red text
 needs a test case.
 
