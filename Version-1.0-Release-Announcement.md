@@ -18,10 +18,10 @@ The first table is sorted slowest to fastest for each version.  The `msecs` colu
 | qrcode | 996 |    | qrcode | 51 |
 | hanxin | 536 |    | code39 | 41 |
 | azteccode | 356 | | sscc18 | 38 |
-| databarexpandedstackedcomposite | 298 |   | hanxin | 36 |
+| databarexpandedstackedcomp. | 298 |   | hanxin | 36 |
 | datamatrix | 286 |    | ean13composite | 34 |
-| databarexpandedstacked | 197 |    | databarexpandedstackedcomposite | 33 |
-| databarstackedomnicomposite | 181 |   | gs1-128composite | 32 |
+| databarexpandedstacked | 197 |    | databarexpandedstackedcomp. | 33 |
+| databarstackedomnicomp. | 181 |   | gs1-128composite | 32 |
 | pdf417 | 164 |    | databarexpandedcomposite | 29 |
 | ean13composite | 133 |    | code128 | 27 |
 | gs1-128composite | 130 |  | azteccode | 26 |
@@ -30,7 +30,7 @@ The first table is sorted slowest to fastest for each version.  The `msecs` colu
 | upcacomposite | 102 | | pdf417 | 23 |
 | ean8composite | 95 |  | upcacomposite | 22 |
 | databaromnicomposite | 94 |   | upca | 21 |
-| databarstackedomni | 93 | | databarstackedomnicomposite | 20 |
+| databarstackedomni | 93 | | databarstackedomnicomp. | 20 |
 | upcecomposite | 93 |  | ean8composite | 19 |
 | databartruncatedcomposite | 91 |  | itf14 | 18 |
 | databarlimitedcomposite | 91 |    | databarexpanded | 18 |
