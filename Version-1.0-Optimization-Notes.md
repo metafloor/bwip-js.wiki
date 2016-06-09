@@ -1,4 +1,4 @@
-The following is an ad hoc listing of v1.0 cross-compiled code and the
+The following is an ad hoc listing of version 1.0 cross-compiled code and the
 potential to optimize using post-processing passes.
 
 ## push-if-pop pattern
