@@ -1,3 +1,5 @@
+This information is for bwipjs version 0.16 or earlier.  An updated version of this file will be provided for version 1.0+.
+
 The files included in the repository provide ready-to-use examples of
 bwip-js in the browser and in Node.js.  If you would like to integrate bwip-js
 into a different environment, it involves the following steps:
