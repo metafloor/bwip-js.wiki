@@ -120,7 +120,7 @@ removed prior to cross-compiling, reducing code size.
 The three BWIPP renderers `renlinear`, `renmatrix` and `renmaximatrix` have been replaced by versions customized
 for bwipjs.  Specifically, all three previously used postscript `eval` semantics to convert a color string in either
 `rrggbb` or `ccmmyykk` format to its binary form.  Supporting this option required specialized code to be
-added to bwipjs.  By replacing the evals (and the `setanycolor` function body with an internal `setcolor`
+added to bwipjs.  By replacing the evals (and the `setanycolor` function bodies) with an internal `setcolor`
 operator, a considerable amount of code was eliminated (with a minor improvement in performance as well).
 
 As mentioned above, the `backgroundcolor` option was also eliminated from the three renderers, reducing code size
