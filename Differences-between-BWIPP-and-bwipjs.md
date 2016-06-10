@@ -120,19 +120,24 @@ removed prior to cross-compiling, reducing code size.
 The three BWIPP renderers `renlinear`, `renmatrix` and `renmaximatrix` have been replaced by versions customized
 for bwipjs.  Specifically, all three previously used postscript `eval` semantics to convert a color string in either
 `rrggbb` or `ccmmyykk` format to its binary form.  Supporting this option required specialized code to be
-added to the support library.  By replacing the evals with an internal `setcolor` operator, a considerable
-amount of code was eliminated (with a minor improvement in performance as well).
+added to bwipjs.  By replacing the evals (and the `setanycolor` function body with an internal `setcolor`
+operator, a considerable amount of code was eliminated (with a minor improvement in performance as well).
 
 As mentioned above, the `backgroundcolor` option was also eliminated from the three renderers, reducing code size
 by a small margin.
 
-The most significant change by far is in the `renmaximatrix` code.  It is completely custom to bwipjs.  The original
-renderer drew hexagons and circles to render the maxicode symbol.  This required a significant amount of supporting
-code that was only used by this one renderer.  And to be perfectly honest, the code did a lousy job drawing those
-hexagons and circles.  To draw them with high precision would require an amount of code totally out of proportion to
-need.
+The `renmatrix` renderer is based on an older version of BWIPP.  The older version used the postscript `imagemask`
+operator to render the 2D patterns.  This was fine for bwipjs as the implementation simply scaled each pixel in
+the mask proportionally.
+Other users of BWIPP had problems with `imagemask` as their postscript environments would use an image scaling
+algorithm that produced "fuzzy" images.  The latter version in BWIPP draws each "dot" in the 2D bar codes as 
+distinct graphics paths followed by a fill, which caused a major performance hit in bwipjs.
+
+The most significant change by far is in the `renmaximatrix` code.  This renderer is completely custom to bwipjs.
+The original renderer drew hexagons and circles to render the maxicode symbol.  This required a significant amount
+of supporting code that was only used by this one renderer.  And to be perfectly honest, the code did a lousy job
+drawing those hexagons and circles.  To draw them with high precision would require an amount of code totally out
+of proportion to need.
 
 But since bwipjs has the freetype library already integrated and it is capable of high resolution rendering,
-it was a simple matter to augment one of the embedded OCR fonts (OCR-B specifically) with two extra glyphs, one that renders a hexagon, and another that renders the "bulls eye" finder pattern.  Next time you are playing with the
-bwipjs demo, bring up the maxicode symbol and see the custom renderer in action.
-
+it was a simple matter to augment one of the embedded OCR fonts (OCR-B specifically) with two extra glyphs, one that renders a hexagon, and another that renders the "bulls eye" finder pattern.  
