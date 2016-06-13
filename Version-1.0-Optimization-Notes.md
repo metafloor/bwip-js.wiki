@@ -66,7 +66,17 @@ $put($1.cws, $1.j, __T); /*2701*/
 ```
 This optimization is both a performance and code-size win.
 
-Future investigation:  `aload` followed by a series of pops is a common pattern used to load a small parameter set onto the stack and then into temp-variables.  With proper constraints and array-index tracking, we could replace the `aload` with the direct var assignments:
+## aload-to-vars
+
+`aload` followed by a series of pops is a common pattern used to load a small parameter set onto the stack and then into temp-variables.  
+
+```
+$aload(_5p); /*2699*/
+var _5v = $k[--$j]; /*2699*/
+var _5w = $k[--$j]; /*2699*/
+```
+
+With proper constraints and array-index tracking, we could replace the `aload` with the direct var assignments:
 
 ```javascript
    var _5v = _5p[1]; /*2699*/
@@ -75,6 +85,22 @@ Future investigation:  `aload` followed by a series of pops is a common pattern 
 ```
 
 And that would reduce to a single line of code after var-elimination....
+
+Similar pattern with `forall`:
+
+```
+$forall($geti($1.tab174, $1.i + 1, 7)); /*6262*/
+$1.cte = $k[--$j]; /*6263*/
+$1.cto = $k[--$j]; /*6263*/
+$1.cmwe = $k[--$j]; /*6264*/
+$1.cmwo = $k[--$j]; /*6264*/
+$1.cele = $k[--$j]; /*6265*/
+$1.celo = $k[--$j]; /*6265*/
+$1.cgs = $k[--$j]; /*6266*/
+```
+
+Can we safely optimize these patterns given that we do not know state of the stack after the final pop-to-assignment?
+Would likely require instrumentation feedback to ensure safety.
 
 ## ifelse-push-pop pattern
 
