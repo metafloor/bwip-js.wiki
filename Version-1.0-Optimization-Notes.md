@@ -204,3 +204,37 @@ $forall($1.row, function() { /*6349*/
 }) /*6349*/
 ```
 
+## multi-push pattern
+
+```
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 0; /*13754*/
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 0; /*13754*/
+$k[$j++] = 0; /*13754*/
+$k[$j++] = 0; /*13754*/
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 0; /*13754*/
+$k[$j++] = 1; /*13754*/
+$k[$j++] = 0; /*13754*/
+$k[$j++] = 0; /*13754*/
+$k[$j++] = 1; /*13754*/
+```
+
+No side-effects allowed in the expressions; only literals and temporary variables.
+
+Replace with:
+
+```
+$k.splice($j, 0, <expression-list>);
+$j += 18;
+```
+
+Primarily a code-size optimization.
+
