@@ -236,5 +236,6 @@ $k.splice($j, 0, <expression-list>);
 $j += 18;
 ```
 
-Primarily a code-size optimization.
+Need a heuristic for when to employ.  Five lines or more?
 
+Primarily a code-size optimization.
