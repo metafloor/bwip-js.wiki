@@ -207,33 +207,37 @@ $forall($1.row, function() { /*6349*/
 ## multi-push pattern
 
 ```
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 0; /*13754*/
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 0; /*13754*/
-$k[$j++] = 0; /*13754*/
-$k[$j++] = 0; /*13754*/
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 0; /*13754*/
-$k[$j++] = 1; /*13754*/
-$k[$j++] = 0; /*13754*/
-$k[$j++] = 0; /*13754*/
-$k[$j++] = 1; /*13754*/
+$k[$j++] = $1.pixs; /*13754*/
+$k[$j++] = $1.rwid * $1.i; /*13754*/
+$k[$j++] = Infinity; /*13754*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 0; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 0; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 0; /*13748*/
+$k[$j++] = 1; /*13748*/
+$k[$j++] = 0; /*13748*/
+$k[$j++] = 0; /*13748*/
+$k[$j++] = 0; /*13748*/
+$k[$j++] = $1.lcw; /*13748*/
+$k[$j++] = $1.i % 3; /*13748*/
 ```
 
-No side-effects allowed in the expressions; only literals and temporary variables.
+No side-effects allowed in the expressions; only simple expressions, no function calls.  JavaScript ensures left-to-right order of evaluation in function calls, so no change in evaluation semantics.
 
 Replace with:
 
 ```
 $k.splice($j, 0, <expression-list>);
-$j += 18;
+$j += 22;
 ```
 
 Or maybe an internal method:
