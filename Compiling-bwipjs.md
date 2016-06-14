@@ -53,15 +53,22 @@ v5.11.0
 
 If node is not in your PATH, make the necessary changes to PATH in your `~/.bashrc`, exit the console and re-open.  
 
-Now clone the *dev* branch of bwipjs.  If you have git installed, from your bash prompt:
+The npm package `js-beautify` is used on the cross-compiled JavaScript to make it more legible:
+
+```
+$ npm install js-beautify
+```
+
+Now clone the *develop* branch of bwipjs.  If you have git installed, from your bash prompt:
 
 ```
 $ cd <to where you want to install bwipjs>
-$ git clone -b dev --single-branch git@github.com:metafloor/bwip-js.git
-$ cd dev
+$ git clone -b develop --single-branch git@github.com:metafloor/bwip-js.git .
 ```
 
-Otherwise, use the github web interface to download the *dev* branch and unpack.
+(Don't miss the space-dot on the end of the clone command.)
+
+Otherwise, use the github web interface to download the *develop* branch and unpack to your desired directory.
 
 To compile:
 
