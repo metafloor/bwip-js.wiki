@@ -11,7 +11,7 @@ Percent LOC coverage:       74.1%
 
 | Barcode Type | Total Branches | Branches Covered | Percent |
 | :--- | :---: | :---: | :---: |
-| [auspost](https://rawgit.com/metafloor/bwip-js/master/covermap.html#auspost) | 32 | 27 | 84% |
+| [auspost](https://rawgit.com/metafloor/bwip-js/develop/covermap.html#auspost) | 32 | 27 | 84% |
 | [azteccode](https://rawgit.com/metafloor/bwip-js/master/covermap.html#azteccode) | 135 | 111 | 82% |
 | [azteccodecompact](https://rawgit.com/metafloor/bwip-js/master/covermap.html#azteccodecompact) | 2 | 2 | 100% |
 | [aztecrune](https://rawgit.com/metafloor/bwip-js/master/covermap.html#aztecrune) | 2 | 2 | 100% |
