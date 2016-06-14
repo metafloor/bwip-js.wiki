@@ -48,7 +48,7 @@ Next, verify node is in your PATH.  From a bash prompt:
 
 ```
 $ node --version
-5.3.0
+v5.11.0
 ```
 
 If node is not in your PATH, make the necessary changes to PATH in your `~/.bashrc`, exit the console and re-open.  
