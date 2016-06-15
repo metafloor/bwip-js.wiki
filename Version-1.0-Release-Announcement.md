@@ -4,7 +4,7 @@ But most important of all, it is fast - in some cases, over an order of magnitud
 
 And not to be lost by the speed gains is the new code size.  The old cross-compiled code was bloated. So large that it had to be asynchronously loaded to keep performance from suffering.  The new code is compact.  The entire BWIPP code, along with all the supporting postscript logic, is a single file, 1/8 the size of the old code.  There is no more need to asynchronously load the scripts; it can be downloaded (or `require()'d`) in one shot.
 
-The following tables shows performance comparisons between version 0.16 and version 1.0 encoders.  The data was compiled using the `benchmark/benchmark.js` file included in the new release.  The times include the BWIPP renderers but do not include the time required to convert to a PNG image.
+The following tables shows performance comparisons between version 0.16 and version 1.0 encoders.  The data was compiled using `benchmark.js` file included in the *develop* branch.  The times include the BWIPP renderers but do not include the time required to convert to a PNG image.
 
 Overall run times for the benchmark were as follows:
 
