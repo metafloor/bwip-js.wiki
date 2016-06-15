@@ -8,94 +8,96 @@ The following tables shows performance comparisons between version 0.16 and vers
 
 Overall run times for the benchmark were as follows:
 
-- version 0.16:  712.9 seconds
-- version 1.0:  76.7 seconds
+- version 0.16:  678.4 seconds
+- version 1.0:  78.4 seconds
 
 The first table is sorted slowest to fastest for each version.  The `msecs` columns show the average time required to generate one bar code.  These times may not correspond to what you experience as the benchmark is designed to push the encoders and generates bar codes that contain more data than typical.
 
-| version 0.16 | msecs |  | version 1.0 | msecs |
-| :---  | ---: | --- | :---  | ---: |
-| qrcode | 996 |    | qrcode | 51 |
-| hanxin | 536 |    | code39 | 41 |
-| azteccode | 356 | | sscc18 | 38 |
-| databarexpandedstackedcomp. | 298 |   | hanxin | 36 |
-| datamatrix | 286 |    | ean13composite | 34 |
-| databarexpandedstacked | 197 |    | databarexpandedstackedcomp. | 33 |
-| databarstackedomnicomp. | 181 |   | gs1-128composite | 32 |
-| pdf417 | 164 |    | databarexpandedcomposite | 29 |
-| ean13composite | 133 |    | code128 | 27 |
-| gs1-128composite | 130 |  | azteccode | 26 |
-| databarexpandedcomposite | 123 |  | datamatrix | 23 |
-| databarstackedcomposite | 104 |   | databarexpandedstacked | 23 |
-| upcacomposite | 102 | | pdf417 | 23 |
-| ean8composite | 95 |  | upcacomposite | 22 |
-| databaromnicomposite | 94 |   | upca | 21 |
-| databarstackedomni | 93 | | databarstackedomnicomp. | 20 |
-| upcecomposite | 93 |  | ean8composite | 19 |
-| databartruncatedcomposite | 91 |  | itf14 | 18 |
-| databarlimitedcomposite | 91 |    | databarexpanded | 18 |
-| databarexpanded | 47 |    | ean13 | 18 |
-| code128 | 47 |    | databaromnicomposite | 18 |
-| sscc18 | 43 | | ean8 | 17 |
-| code39 | 43 | | code93 | 17 |
-| ean13 | 35 |  | upcecomposite | 16 |
-| onecode | 31 |    | databarstackedcomposite | 13 |
-| code93 | 30 | | databartruncatedcomposite | 13 |
-| upca | 28 |   | databarstackedomni | 12 |
-| itf14 | 25 |  | databarlimitedcomposite | 12 |
-| databarstacked | 24 | | upce | 11 |
-| ean8 | 23 |   | databaromni | 8 |
-| databaromni | 16 |    | onecode | 5 |
-| japanpost | 15 |  | japanpost | 5 |
-| upce | 14 |   | planet | 4 |
-| databarlimited | 13 | | royalmail | 4 |
-| planet | 11 | | databarstacked | 3 |
-| royalmail | 11 |  | databartruncated | 3 |
-| databartruncated | 10 |   | databarlimited | 3 |
-| postnet | 9 | | postnet | 3 |
+| version 0.16 | msecs | | version 1.0 | msecs |
+| :---	| ---: | --- | :---	| ---: |
+| qrcode | 828 | | maxicode | 63 |
+| maxicode | 471 | | qrcode | 53 |
+| hanxin | 457 | | code39 | 40 |
+| azteccode | 328 | | sscc18 | 36 |
+| databarexpandedstackedcomp. | 320 | | hanxin | 36 |
+| datamatrix | 255 | | ean13composite | 35 |
+| databarexpandedstacked | 225 | | databarexpandedstackedcomp. | 35 |
+| databarstackedomnicomposite | 195 | | gs1-128composite | 31 |
+| pdf417 | 173 | | databarexpandedcomposite | 28 |
+| databarexpandedcomposite | 156 | | code128 | 26 |
+| gs1-128composite | 155 | | azteccode | 25 |
+| ean13composite | 122 | | databarexpandedstacked | 25 |
+| databarstackedcomposite | 112 | | datamatrix | 24 |
+| upcacomposite | 104 | | pdf417 | 22 |
+| databaromnicomposite | 103 | | upcacomposite | 22 |
+| databarstackedomni | 103 | | upca | 21 |
+| databartruncatedcomposite | 99 | | databarstackedomnicomposite | 20 |
+| databarlimitedcomposite | 98 | | ean8composite | 19 |
+| ean8composite | 97 | | databarexpanded | 17 |
+| upcecomposite | 95 | | itf14 | 17 |
+| databarexpanded | 72 | | databaromnicomposite | 16 |
+| code39 | 49 | | ean13 | 16 |
+| sscc18 | 48 | | code93 | 16 |
+| ean13 | 48 | | upcecomposite | 16 |
+| code128 | 48 | | databarstackedcomposite | 14 |
+| onecode | 40 | | ean8 | 13 |
+| code93 | 36 | | databartruncatedcomposite | 12 |
+| upca | 32 | | databarstackedomni | 12 |
+| itf14 | 30 | | databarlimitedcomposite | 11 |
+| databarstacked | 29 | | upce | 9 |
+| ean8 | 27 | | databaromni | 7 |
+| databaromni | 26 | | onecode | 5 |
+| databarlimited | 20 | | japanpost | 5 |
+| japanpost | 18 | | planet | 4 |
+| upce | 18 | | databartruncated | 3 |
+| planet | 14 | | royalmail | 3 |
+| royalmail | 14 | | databarstacked | 3 |
+| databartruncated | 13 | | databarlimited | 3 |
+| postnet | 12 | | postnet | 3 |
 
 This next table is the same data, but sorted by encoder name to show the performance gains side by side.
 
 | encoder | version 0.16<br>(msecs/per) | version 1.0<br>(msecs/per) |
-| ------- | -----------: | ----------: |
-| azteccode | 356 |  26 |
-| code128 | 47 |  27 |
-| code39 | 43 |  41 |
-| code93 | 30 |  17 |
-| databarexpanded | 47 |  18 |
-| databarexpandedcomposite | 123 |  29 |
-| databarexpandedstacked | 197 |  23 |
-| databarexpandedstackedcomposite | 298 |  33 |
-| databarlimited | 13 |  3 |
-| databarlimitedcomposite | 91 |  12 |
-| databaromni | 16 |  8 |
-| databaromnicomposite | 94 |  18 |
-| databarstacked | 24 |  3 |
-| databarstackedcomposite | 104 |  13 |
-| databarstackedomni | 93 |  12 |
-| databarstackedomnicomposite | 181 |  20 |
-| databartruncated | 10 |  3 |
-| databartruncatedcomposite | 91 |  13 |
-| datamatrix | 286 |  23 |
-| ean13 | 35 |  18 |
-| ean13composite | 133 |  34 |
-| ean8 | 23 |  17 |
-| ean8composite | 95 |  19 |
-| gs1-128composite | 130 |  32 |
-| hanxin | 536 |  36 |
-| itf14 | 25 |  18 |
-| japanpost | 15 |  5 |
-| onecode | 31 |  5 |
-| pdf417 | 164 |  23 |
-| planet | 11 |  4 |
-| postnet | 9 |  3 |
-| qrcode | 996 |  51 |
-| royalmail | 11 |  4 |
-| sscc18 | 43 |  38 |
-| upca | 28 |  21 |
-| upcacomposite | 102 |  22 |
-| upce | 14 |  11 |
-| upcecomposite | 93 |  16 |
+| :------ | -------: | ------: |
+| azteccode | 328 | 25 |
+| code128 | 48 | 26 |
+| code39 | 49 | 40 |
+| code93 | 36 | 16 |
+| databarexpanded | 72 | 17 |
+| databarexpandedcomposite | 156 | 28 |
+| databarexpandedstacked | 225 | 25 |
+| databarexpandedstackedcomposite | 320 | 35 |
+| databarlimited | 20 | 3 |
+| databarlimitedcomposite | 98 | 11 |
+| databaromni | 26 | 7 |
+| databaromnicomposite | 103 | 16 |
+| databarstacked | 29 | 3 |
+| databarstackedcomposite | 112 | 14 |
+| databarstackedomni | 103 | 12 |
+| databarstackedomnicomposite | 195 | 20 |
+| databartruncated | 13 | 3 |
+| databartruncatedcomposite | 99 | 12 |
+| datamatrix | 255 | 24 |
+| ean13 | 48 | 16 |
+| ean13composite | 122 | 35 |
+| ean8 | 27 | 13 |
+| ean8composite | 97 | 19 |
+| gs1-128composite | 155 | 31 |
+| hanxin | 457 | 36 |
+| itf14 | 30 | 17 |
+| japanpost | 18 | 5 |
+| maxicode | 471 | 63 |
+| onecode | 40 | 5 |
+| pdf417 | 173 | 22 |
+| planet | 14 | 4 |
+| postnet | 12 | 3 |
+| qrcode | 828 | 53 |
+| royalmail | 14 | 3 |
+| sscc18 | 48 | 36 |
+| upca | 32 | 21 |
+| upcacomposite | 104 | 22 |
+| upce | 18 | 9 |
+| upcecomposite | 95 | 16 |
 
 This is just the initial release of bwipjs with its new cross-compiler.  There are still many opportunities to improve both speed and code size.  But I could use your help.  The test cases for many of the bar code symbols are incomplete and many branches of code have never been run.  If you are a javascript developer and want to help, please see [[Code Coverage]].
 
