@@ -1,4 +1,4 @@
-This page is for the upcoming version 1.0 release.
+> This page is for the upcoming version 1.0 release.
 
 The requirements for compiling bwipjs are fairly basic:
 
