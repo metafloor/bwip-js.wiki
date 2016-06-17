@@ -1,4 +1,8 @@
-By the end of June 2016 a new version of bwipjs will be released.  This will be the first version to use an optimizing cross-compiler (included in the release) that statically analyzes the postscript code and converts it to equivalent javascript.  The emitted code is very human readable and more javascript-like than postscript.  There are still lots a places where postscript semantics must be followed and the postscript operand stack is still very visible, but overall, the code is much simpler to understand and easier to debug.
+>
+> Version 1.0 was released June 16, 2016.
+>
+
+This is the first version of bwipjs to use an optimizing cross-compiler (included in the github repo) that statically analyzes the postscript code and converts it to equivalent javascript.  The emitted code is very human readable and more javascript-like than postscript.  There are still lots a places where postscript semantics must be followed and the postscript operand stack is still very visible, but overall, the code is much simpler to understand and easier to debug.
 
 But most important of all, it is fast - in some cases, over an order of magnitude faster.  See the tables below for performance comparisons between version 0.16 and 1.0.
 
