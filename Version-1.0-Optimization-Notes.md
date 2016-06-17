@@ -130,6 +130,8 @@ Code size is not significantly reduced but it provides better opportunity for th
 
 ## ident-mark-def pattern
 
+> Implemented v1.0.5+ (2016-06-16) 
+
 Common code seen for building arrays on the operand stack:
 
 ```javascript

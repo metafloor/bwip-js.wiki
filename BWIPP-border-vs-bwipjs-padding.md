@@ -13,3 +13,4 @@ And the BWIPP and bwipjs options are additive:
 
 ![border and padding](http://metafloor.github.io/bwip-js/images/border-padding.png?raw=true)
 
+Finally, the BWIPP border padding only applies to linear barcodes (the feature is only implemented in the `relinear` renderer).  The bwipjs padding options apply to all barcode types. 
