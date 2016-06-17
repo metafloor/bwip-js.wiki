@@ -1,7 +1,3 @@
-> 
-> **N.B.** This wiki page is written for the upcoming version 1.0 release.  Not all content applies to version 0.16.
->
-
 For the vast majority of uses, bwipjs and BWIPP behave identically.  For example, if you supply the same values in the bwipjs demo and the BWIPP online bar code generator, you will get the same image.
 
 The primary differences are with fonts and background color.

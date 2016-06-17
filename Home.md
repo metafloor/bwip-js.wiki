@@ -1,3 +1,3 @@
-Welcome to the bwip-js wiki!
+Welcome to the bwipjs wiki!
 
-A new release of bwipjs will happen towards the end of June 2016.   To read more about it:  [[Version 1.0 Release Announcement]].
+A major new release of bwipjs happened on June 16, 2016.   To read more about it:  [[Version 1.0 Release Announcement]].

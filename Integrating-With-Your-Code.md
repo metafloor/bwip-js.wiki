@@ -1,5 +1,3 @@
-> This page is for the upcoming version 1.0 release.
-
 The files included in the repository provide ready-to-use examples of
 bwipjs in the browser and in Node.js.  If you would like to integrate bwipjs
 into a different environment, it involves the following steps:
