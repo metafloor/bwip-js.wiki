@@ -15,13 +15,12 @@ define two global objects.  `bwipp.js` defines the `BWIPP` symbol, and
 will assign their global objects to `module.exports` if available.  This
 allows them to be loaded using `require()` in node.js, for example.
 
-`BWIPJS` is a consructor that should
-be used with the `new` operator.  `BWIPP` is a factory method and is called as a
-function returning an instance.
+`BWIPJS` is a constructor that should be called with the `new` operator.
+`BWIPP` is a factory method and is called as a function returning an instance.
 
 You must define the bitmap graphics interface.  See `lib/bitmap.js` for the one used by the demo, and `node-bwipjs.js` for a slightly different version.  One gotcha here is that you won't know the size of the bitmap until after the encoders have run.  To make it more interesting, you will routinely see negative values for the `x,y` coordinates.  Therefore, creating a barcode image is always a two step process.  First run the encoder/renderer and record each pixel's coordinates, along with the min/max values for x and y.  Once the encoder has returned, you can determine the bitmap dimensions and render the final image.
 
-Also keep in mind that typical graphics environments (HTML canvas, PHP GD, etc.) set their origin (0,0) to the upper left-hand corner.  PostScript uses a page-up orientation and the origin is in the lower left-hand corner.  Since bwip-js implements a direct mapping to the PostScript graphics primitives, the coordinates your bitmap implementation will see have an origin set in the lower left-hand corner.  See the files `lib/canvas.js` and `node-bwipjs` for bitmap implementations that convert between the two origin conventions.
+Also keep in mind that typical graphics environments (HTML canvas, PHP GD, etc.) set their origin (0,0) to the upper left-hand corner.  PostScript uses a page-up orientation and the origin is in the lower left-hand corner.  Since bwip-js implements a direct mapping to the PostScript graphics primitives, the coordinates your bitmap implementation will see have an origin set in the lower left-hand corner.  See the aboved mentioned Bitmap implementations for code that converts between the two origin conventions.
 
 Below is the Bitmap prototype you need to implement:
 
@@ -52,7 +51,7 @@ function Bitmap() {
 		// Save as the current color
 		...
 	};
-	// Sets a pixel at coordinates (x,y) usig the current color with
+	// Sets a pixel at coordinates (x,y) using the current color with
 	// specified alpha.
 	this.set = function(x, y, a) {
 		// x,y will be floating point values.  Convert to int.
@@ -102,6 +101,7 @@ bw.scale(2, 2);
 
 // Create an options object.  See the bwipjs and BWIPP documentation
 // for possible values.
+// You can use any plain JavaScript values.  Numbers, bools and strings.
 var opts = {
 	parsefnc:true,
 	includetext:true,
