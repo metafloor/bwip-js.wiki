@@ -8,6 +8,6 @@
 * [[Preloading Fonts Into FreeType]]
 * [[Version 1.0 Release Announcement]]
 <br>
-* **[[Benchmark Results]]...**
-* **[[Development]]...**
-* **[[Obsolete]]...**
+*  *[[Benchmark Results]] &25b6;*
+*  *[[Development]] &25b6;*
+*  *[[Obsolete]] &25b6;*
