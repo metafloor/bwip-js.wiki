@@ -7,6 +7,6 @@
 * [[Online Barcode API]]
 * [[Preloading Fonts Into FreeType]]
 * [[Version 1.0 Release Announcement]]
-* [[Benchmark Results|Benchmark-Results]]
-* [[Development|Development]]
-* [[Obsolete|Obsolete]]
+* [Benchmark Results](Benchmark-Results.md)
+* [Development](Development.md)
+* [Obsolete](Obsolete.md)
