@@ -7,7 +7,9 @@
 * [Online Barcode API](Online-Barcode-API.md)
 * [Preloading Fonts Into FreeType](Preloading-Fonts-Into-FreeType.md)
 * [Version 1.0 Release Announcement](Version-1.0-Release-Announcement.md)
-----
+
+***
+
 * [Benchmark Results](Benchmark-Results)
 * [Development](Development)
 * [Obsolete](Obsolete)
