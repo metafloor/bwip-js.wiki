@@ -105,5 +105,5 @@ description.
 
 This list was automatically generated from:
 
-> Barcode Writer in Pure PostScript - Version 2016-06-03
+> Barcode Writer in Pure PostScript - Version 2016-12-16
 
