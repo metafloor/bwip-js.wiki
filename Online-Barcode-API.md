@@ -13,7 +13,7 @@ http://api-bwipjs.rhcloud.com/?bcid=code128&text=1234567890
 
 The `bcid=` must follow immediately after the `?` question mark.
 
-The list of supported barcode types (encoders) is available at [[Supported Barcode Symbologies]].
+The list of supported barcode types (encoders) is available at [[BWIPP Barcode Types]].
 
 The remaining parameters can be broken into two groups, bwip-js parameters and BWIPP parameters.
 
