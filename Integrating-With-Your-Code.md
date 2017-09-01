@@ -1,19 +1,21 @@
-The files included in the repository provide ready-to-use examples of
-bwipjs in the browser and in Node.js.  If you would like to integrate bwipjs
-into a different environment, it involves the following steps:
+The files included in the repository are ready-to-use in the browser and in Node.js.
+If you would like to integrate bwipjs into a different environment, it involves the following steps:
 
 * Load the font-manager library.
 * Load the BWIPP library.
 * Load the bwipjs library.
 * Define the bitmap interface.
 
-There are two built-in font-managers, one for node.js and another for the browser.
-* For node.js, the module is `node-fonts.js`.  
-* For the browser, it is `lib/xhr-fonts.js` and defines the global `bwipjs_fonts`.
-  As the name implies, it uses XHR to asynchronously load the font metrics and bitmaps.
-  The font metrics are loaded at start up; the bitmaps are demand-loaded.
+There are three built-in font-managers, one for node.js, one for use with browser frameworks
+such as webpack, react, etc., and another for direct inclusion in the browser.
+* For node.js, the module is `node-fonts.js`. 
+* For browser frameworks, the module is `browser-fonts.js`. 
+* As an included script in the browser, it is `lib/xhr-fonts.js` and defines the global `bwipjs_fonts`.
 
-Both the BWIPP and bwipjs libraries are conventional JavaScript files that
+Both browser files use XHR to asynchronously load the font metrics and bitmaps.
+The font metrics are loaded at start up; the bitmaps are demand-loaded.
+
+The BWIPP and bwipjs libraries are conventional JavaScript files that
 define two global objects.  `bwipp.js` defines the `BWIPP` symbol, and
 `bwipjs.js` defines the `BWIPJS` symbol.  Both files are CommonJS aware and
 will assign their global objects to `module.exports` if available.  This
@@ -22,7 +24,8 @@ allows them to be loaded using `require()` in node.js, for example.
 `BWIPJS` is a constructor that should be called with the `new` operator.
 `BWIPP` is a factory method and is called as a function returning an instance.
 
-You must define a bitmap graphics interface.  See `lib/bitmap.js` for the one used by the demo to write to a canvas, and `node-bitmap.js` for one that creates PNG images.  As of version 1.5, the Bitmap interface is given the size of the image prior to any calls to `Bitmap.color()` or `Bitmap.set()`.  Your interface no longer needs to track minimum and maximum coordinates and it will never see negative coordinates.
+You must define a bitmap graphics interface.  See `lib/bitmap.js` for the one used by the demo to write to a canvas;
+`browser-bitmap.js` used by the browser frameworks; and `node-bitmap.js` for one that creates PNG images using node's *zlib* module.  As of version 1.5, the Bitmap interface is given the size of the image prior to any calls to `Bitmap.color()` or `Bitmap.set()`.  Your interface no longer needs to track minimum and maximum coordinates and it will never see negative coordinates.
 
 When implementing the Bitmap interface, keep in mind that typical graphics environments (HTML canvas, PHP GD, etc.) set their origin (0,0) to the upper left-hand corner but PostScript uses a page-up orientation with the origin in the lower left-hand corner.  Since bwip-js implements a direct mapping to the PostScript graphics primitives, the coordinates your bitmap implementation will see have an origin set in the lower left-hand corner.  See the Bitmap implementations for code that converts between the two origin conventions.
 
@@ -53,7 +56,8 @@ function Bitmap() {
     };
     // Called after all pixels have been `set()`.  This is your cue to
     // finish rendering the image.
-    this.finalize = function( ... ) {
+    this.finalize = function(callback) {
+        // Finish rendering and invoke the callback with the expected parameters.
     };
 }
 ```
@@ -95,18 +99,22 @@ var opts = {
 // well), but you will likely need to create a new Bitmap object
 // prior to each call.
 try {
+    // This call is synchronous and can be CPU intensive.
+    // Will throw if a runtime error is encountered
     BWIPP()(bw, 'code128', "^FNC1001234567890", opts);
 
-    // If you are using bitmapped-fonts with asynchronous loading,
+    // If you are using bitmapped fonts with asynchronous loading (browser),
     // you must allow the font-manager to load any required fonts.
-    // bwipjs_fonts is for the browser.  Node.js does not use this.
+    // Node.js does not use this and calls bw.render() directly.
     bwipjs_fonts.loadfonts(function(err) {
         if (err) {
              // handle the font loading error
         } else {
              // Tell bwip-js to render the image.  This will invoke
-             // the interfaces on your Bitmap object.
-             bw.render();
+             // the interfaces on your Bitmap object.  The callback is passed
+             // to Bitmap.finalize().  That interface should call it when done,
+             // supplying any expected parameters.
+             bw.render(callback);
         }
     });
 } catch (e) {
