@@ -1,3 +1,3 @@
 Welcome to the bwipjs wiki!
 
-A major new release of bwipjs happened on June 16, 2016.   To read more about it:  [[Version 1.0 Release Announcement]].
+Version 1.5 has landed, with a replacement for FreeType.  [[FreeType Replacement]].
