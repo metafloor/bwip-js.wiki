@@ -53,6 +53,7 @@ description.
 | gs1-cc | GS1 Composite 2D Component |
 | gs1datamatrix | GS1 Data Matrix |
 | gs1datamatrixrectangular | GS1 Data Matrix Rectangular |
+| gs1northamericancoupon | GS1 North American Coupon |
 | gs1qrcode | GS1 QR Code |
 | hanxin | Han Xin Code |
 | hibcazteccode | HIBC Aztec Code |
@@ -105,5 +106,4 @@ description.
 
 This list was automatically generated from:
 
-> Barcode Writer in Pure PostScript - Version 2016-12-16
-
+> Barcode Writer in Pure PostScript - Version 2017-06-09
