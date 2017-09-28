@@ -2,10 +2,15 @@ The bwip-js online API is hosted on an [Amazon AWS EC2 instance](https://aws.ama
 
 The online API is implemented by the `node-bwipjs` module provided in the [main repository](https://github.com/metafloor/bwip-js), so if you are running a node server, you can implement the same functionality on your local systems.
 
-The API is accessed using the URL:  `http://ec2-13-58-67-69.us-east-2.compute.amazonaws.com/`
+The API is accessed using the URL:  
+
+```
+http://ec2-13-58-67-69.us-east-2.compute.amazonaws.com/
+```
 
 Only HTTP GET requests with parameters specified in the URL query string are valid.  
-The only required parameters are the barcode type and value to encode, using the `bcid` and `text` parameters:
+
+The two required parameters are the barcode type and the value to encode, using the `bcid` and `text` parameters:
 
 ```
 http://ec2-13-58-67-69.us-east-2.compute.amazonaws.com/?bcid=code128&text=1234567890
