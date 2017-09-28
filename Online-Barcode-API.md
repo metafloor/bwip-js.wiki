@@ -1,4 +1,8 @@
-The bwip-js online API is hosted on an [Amazon AWS EC2 instance](https://aws.amazon.com/ec2/) using a node.js application.  You can use this API to dynamically generate barcode images from anywhere on the web.  The returned image is in PNG format.
+> I was informed during the last week of September that RedHat is discontinuing the free service that is used to host the bwip-js public API. The existing solution provided up to three VPS with 24/7 availability. In place of this, they are offering a single VPS "starter" platform that, according to https://www.openshift.com/pricing/index.html, must sleep 18 hours in any 72 hour period. That is hardly comparable and does not serve a global user base.
+>
+> Because of this, the old API host will likely shutdown on October 1. Sorry for the short notice. This caught me up short as well.
+
+The bwip-js online API is now hosted on an [Amazon AWS EC2 instance](https://aws.amazon.com/ec2/) using a node.js application.  You can use this API to dynamically generate barcode images from anywhere on the web.  The returned image is in PNG format.
 
 The online API is implemented by the `node-bwipjs` module provided in the [main repository](https://github.com/metafloor/bwip-js), so if you are running a node server, you can implement the same functionality on your local systems.
 
