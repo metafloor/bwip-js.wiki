@@ -5,7 +5,7 @@ The online API is implemented by the `node-bwipjs` module provided in the [main 
 The API is accessed using the URL:  
 
 ```
-http://ec2-13-58-67-69.us-east-2.compute.amazonaws.com/
+http://bwipjs-api.metafloor.com/
 ```
 
 Only HTTP GET requests with parameters specified in the URL query string are valid.  
@@ -13,7 +13,7 @@ Only HTTP GET requests with parameters specified in the URL query string are val
 The two required parameters are the barcode type and the value to encode, using the `bcid` and `text` parameters:
 
 ```
-http://ec2-13-58-67-69.us-east-2.compute.amazonaws.com/?bcid=code128&text=1234567890
+http://bwipjs-api.metafloor.com/?bcid=code128&text=1234567890
 ```
 
 The `bcid=` must follow immediately after the `?` question mark.
@@ -40,7 +40,7 @@ The remaining parameters can be broken into two groups, bwip-js parameters and B
 For example, to render a `code128` barcode at 3x scale with inverted orientation and displaying the text (a BWIPP-specific option):
 
 ```
-http://ec2-13-58-67-69.us-east-2.compute.amazonaws.com/?bcid=code128&text=AB1234567890&scale=3&rotate=I&includetext
+http://bwipjs-api.metafloor.com/?bcid=code128&text=AB1234567890&scale=3&rotate=I&includetext
 ```
 
 ## BWIPP Parameters
@@ -50,7 +50,7 @@ BWIPP has two types of options, boolean and valued.  Boolean parameters take no 
 The following is an example of rendering a `code128` barcode using the BWIPP `parsefnc` boolean option and specifying alternate text to appear below the barcode:
 
 ```
-http://ec2-13-58-67-69.us-east-2.compute.amazonaws.com/?bcid=code128&text=%5EFNC1011234567890&parsefnc&alttext=%2801%291234567890
+http://bwipjs-api.metafloor.com/?bcid=code128&text=%5EFNC1011234567890&parsefnc&alttext=%2801%291234567890
 ```
 
 The `%5E` at the start of the `text=` parameter is the `^` ASCII caret, URL-encoded.  BWIPP uses `^` to indicate control words and other values unique to each type of barcode.
@@ -64,7 +64,7 @@ From within an HTML document, you can use the API anywhere you can specify an im
 
 ```
 <img alt="Barcoded value 1234567890"
-     src="http://ec2-13-58-67-69.us-east-2.compute.amazonaws.com/?bcid=code128&text=1234567890&includetext">
+     src="http://bwipjs-api.metafloor.com/?bcid=code128&text=1234567890&includetext">
 ```
 
 When used from a server, you must initiate an HTTP GET request.  The HTTP response will be either status 200 with `Content-Type: image/png` or status 4XX with `Content-Type: text/plain` when an error occurs.  The returned text will give an indication of what went wrong.  Your client should also be prepared to handle HTTP 302 and 307 redirects. 
