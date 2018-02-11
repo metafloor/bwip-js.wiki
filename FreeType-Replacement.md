@@ -1,13 +1,22 @@
-Since version 1.0, bwip-js has used an [emscripten-compiled](http://kripken.github.io/emscripten-site/) version of the [FreeType](https://www.freetype.org/) font library for rendering fonts.  FreeType provided a fully scalable, PostScript-like font interface but came with several unforeseen issues.  It turns out that emscripten-compiled modules have problems with compatibility in a lot of popular JavaScript frameworks, such as React, that implement a browser-side `require()` interface.  And the memory requirements (a pre-allocated 16MB buffer) made it too heavy weight for use with embedded servers.
+Since version 1.0, bwip-js has used an [emscripten-compiled](http://kripken.github.io/emscripten-site/) version of the [FreeType](https://www.freetype.org/) font library for rendering fonts. FreeType provided a fully scalable, PostScript-like font interface but came with several unforeseen issues. It turns out that emscripten-compiled modules have problems with compatibility in a lot of popular JavaScript frameworks, such as React, which implement a browser-side require() interface. And the memory requirements (a pre-allocated 16MB buffer) make it too heavy weight for use with embedded servers.
 
-But the final straw became the difficulty in cross-compiling it.  The emscripten project only tests against an ancient version of FreeType (version 2.5.5, circa 2014).  It is extremely difficult (I never succeeded) to get
-a recent release of FreeType to compile with a recent release of emscripten.  The emscripten issues pages and other 
-online resources are full of questions regarding how to compile FreeType, but with no solutions.
+So bwip-js is moving back to bitmapped fonts, which is what the project used before FreeType. But the original fonts were too manually intensive to maintain (the small resolution fonts had to be fixed-up in a graphics editor) and new fonts and new sizes could not be easily added. And they were monochrome only. The bitmapped fonts that roll out with bwip-js 1.5 are auto-generated with freetype.js, and a new tool, available in the develop branch of the project, simplifies adding new fonts and sizes.
 
-So with the release of bwip-js 2.0, the project is moving to a new font manager.  It is a port of the code available at 
-[stb_truetype.h](https://github.com/nothings/stb/blob/master/stb_truetype.h).  The C code was converted to JavaScript by first identifying the API surface needed by bwip-js, then using some custom C parsing tools to perform tree-shaking on the code.  The output of the tree-shaking was a list of functions in stb_truetype.h that needed to be converted to JavaScript.  From there, it was a solid day's work to manually convert the C code to JavaScript.  All in all, surprising easy to do.
+The initial font distribution that comes with bwip-js will include:
 
-The size of stb_truetype.js is amazing - 57KiB (15KiB minified).  Compare that to freetype.js at 1.2MiB minified.  Of course, there is no comparison between the functionality available in freetype.js verses stb_truetype.js.  FreeType is a fully functional font renderer that can handle the most esoteric of fonts.  It is the Rolls Royce of font rendering.  stb_truetype is more like a low-end Kia.  It can reliably handle 7-bit ASCII and most non-composite glyphs but there are numerous fonts it cannot fully parse and glyphs it cannot render correctly.
+* OCR-A
+* OCR-B
 
-The fonts that come with bwip-js include ASCII-only versions of the OCR-A and OCR-B fonts.  These fonts have been fully vetted against stb_truetype and have been tuned to produce near identical character metrics as with FreeType.
+Each font is rendered at the default point sizes used by BWIPP (8, 9, 10, and 12) for each of the integral scale factors 1x - 9x.
 
+The Inconsolata font, which was used to demonstrate FreeType's font loading feature in previous versions, is still available but must be downloaded separately.
+
+## Node.js Usage
+For Node.js users that simply `require("bwip-js")` and use the default font sizes, there should be no change in behavior. If you use custom font sizes, then you will likely see differences. If you were using FreeType to load a custom font, you definitely will be impacted by this change. Please raise an issue on the github project to force me to document how to add custom fonts. It is not hard to do. I am just curious if anyone is actually using that feature....
+
+If you are using bwip-js with a customized or replacement node-bwipjs.js file, then you will need to make some changes. The font-manager interface has changed so that it is less freetype-specific. And the Bitmap interface has changed, now located in a separated module node-bitmap.js, replacing node-zlibPNG.js.
+
+It may still be possible to use freetype.js with node. The hooks are there (see node-bwipjs.js) but not well tested.
+
+## Browser Usage
+Using bwip-js in a browser has been simplified (hopefully) by this change. See the project's home page for more details.
