@@ -7,6 +7,11 @@ The API is available over HTTP and HTTPS via the URLs:
 - http://bwipjs-api.metafloor.com/
 - https://bwipjs-api.metafloor.com/
 
+27 June 2018:  There are some issues with the automated certificate renewal.  If you are having trouble connecting to the https: URL, try the alternate names:
+
+- http://api-bwipjs.metafloor.com/
+- https://api-bwipjs.metafloor.com/
+
 Only HTTP GET requests with parameters specified in the URL query string are valid.  
 
 The two required parameters are the barcode type and the value to encode, using the `bcid` and `text` parameters:
