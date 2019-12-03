@@ -1,3 +1,3 @@
 Welcome to the bwipjs wiki!
 
-Version 1.5 has landed, with a replacement for FreeType.  [[FreeType Replacement]].
+The version 2 is nearing completion.  See [[Upgrading to 2.0]].
