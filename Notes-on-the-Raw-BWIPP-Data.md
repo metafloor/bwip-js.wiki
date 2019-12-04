@@ -10,11 +10,11 @@ $ node raw code128 ABCD0123456789
   sbs: [ 2,1,1,2,1,4,1,1,1,3,2,3,1,3,1,1,2,3,1,3,1,3,2, ...snip... ,4,2,1,1,2,3,3,1,1,1,2 ]
 ```
 
-PostScript is a stack-based language and data is passed between functions by explicitly pushing the function arguments onto the data stack.  The bwip-js `raw()` method sets a flag inside the BWIPP code to prevent the rendering functions from executing, preserving the data on the stack.  
+PostScript is a stack-based language and values are passed to functions by explicitly pushing the function arguments onto the data stack.  The `bwipjs.raw()` method sets a flag inside the BWIPP code to prevent the rendering functions from executing, preserving the data on the stack.  
 
 The return value from `raw()` is an array of objects.  The array is a copy of the PostScript data stack.  The objects in the array are the PostScript "dictionary" objects that are passed to the BWIPP rendering functions.  
 
-The output from `raw.js` is a friendlier JSON-like format.  In the example above, you see a "0:" to indicate the `[0]` entry of the array followed by the indented properties and values of the dictionary object (returned as a standard JavaScript object).
+The output from `raw.js` is in a JSON-like format.  In the example above, you see a "0:" to indicate the `[0]` entry of the array followed by the indented properties and values of the dictionary object (returned as a standard JavaScript object).
 
 The property names will change depending on whether you are working with a linear barcode (like code128) or a 2D barcode such as qrcode.  Here is what qrcode data looks like:
 
