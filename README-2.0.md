@@ -94,7 +94,7 @@ For details on how to use this service, see [[Online Barcode API]].
 
 ## Working With bwip-js Methods
 
-All of the public methods on the `bwipjs` object require an options object.  Only two
+All of the public methods on the `bwipjs` object use an options object.  Only two
 values are required:
 
 - `bcid` : The name of the barcode type/symbol.
