@@ -74,9 +74,9 @@ function DrawingExample(opts, canvas) {
             height += padt + padb;
 
             // Set up the transform.  The values in the arrays are:
-            //     [0]     swap dimensions flag
-            //     [1],[2]    dx,dy translate with padding-left and padding-top
-            //     [3]     rotation multiple of PI
+            //     [0]     : swap width/height dimensions flag
+            //     [1],[2] : dx,dy translate needed with padding-left and padding-top
+            //     [3]     : rotation (multiple of PI)
             let tx = {  R:[ 1, height-padt, padl, 0.5 ],
                         L:[ 1, padt, width-padl, 1.5 ],
                         I:[ 0, width-padl, height-padt, 1 ] }[opts.rotate] ||
