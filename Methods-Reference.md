@@ -1,0 +1,106 @@
+
+## bwipjs.request()
+
+**Usage**
+```
+bwipjs.request(req, res [, overrides])
+```
+
+Returns a PNG image from the query args of a node.js http request object.
+
+This function is asynchronous.
+
+Node.js usage only.
+
+## bwipjs.toBuffer()
+
+**Usage**
+```
+bwipjs.toBuffer(options[, callback])
+```
+
+Uses the built-in graphics drawing and zlib PNG encoding to return a barcode image in a node.js Buffer.
+
+`options` are a bwip-js/BWIPP options object.
+`callback` is an optional callback handler with prototype:
+
+```
+function callback(err, png)
+```
+
+  -	`err` is an Error object or string.  If `err` is set, `png` is null.
+  -	`png` is a node Buffer containing the PNG image.
+
+If `callback` is not provided, a Promise is returned.
+
+Node.js usage only.
+
+## bwipjs.toCanvas()
+
+**Usage:**
+```
+bwipjs.toCanvas(canvas, options)
+bwipjs.toCanvas(options, canvas)
+```
+
+Uses the built-in graphics drawing, identical to node.js rendering.
+
+  - `canvas` can be an HTMLCanvasElement or an ID string or unique selector string.
+  - `options` are an bwip-js/BWIPP options object.
+
+This function is synchronous and throws on error.
+
+Browser usage only.
+
+## bwipjs.fixupOptions()
+
+**Usage**
+```
+bwipjs.fixupOptions(options)
+```
+
+Call this before passing your options object to a drawing constructor.  For example:
+
+```javascript
+// Draw the bar code with an SVG drawing object.
+try {
+	// fixupOptions() modifies options values (currently padding and
+	// background color) to provide a simplified interface for the
+	// drawing code.
+	bwipjs.fixupOptions(opts);
+
+	// The drawing needs FontLib
+	var drawing = DrawingSVG(opts, bwipjs.FontLib);
+	bwipjs.render(opts, drawing);
+} catch (e) {
+}
+```
+
+## bwipjs.render()
+
+**Usage**
+```
+bwipjs.render(options, drawing)
+```
+
+Renders a barcode using the provided drawing object.
+
+This function is synchronous and throws on error.
+
+See [Annotated Example Drawing Object](https://github.com/metafloor/bwip-js/wiki/Annotated-Example-Drawing-Object).
+
+## bwipjs.raw()
+
+**Usage**
+```
+bwipjs.raw(options)
+bwipjs.raw(encoder, text, opts-string)
+```
+
+Invokes the low level BWIPP code and returns the raw encoding data.
+
+This function is synchronous and throws on error.
+
+See [Notes on the Raw BWIPP Data](https://github.com/metafloor/bwip-js/wiki/Notes-on-the-Raw-BWIPP-Data).
+
+
