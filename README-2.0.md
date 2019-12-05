@@ -7,7 +7,7 @@ All linear and two-dimensional barcodes in common use (and many uncommon
 ones) are available.  An exhaustive list of supported barcode types can be
 found at the end of this document.
 
-> Version 2.0 introduces a new font rendering module based on the code at:
+> Version 2.0 introduces a new font rendering module based on the code at
 > [stb_truetype.h](https://github.com/nothings/stb/blob/master/stb_truetype.h).
 > This port was manually converted from the original C source and is both small and fast.
 > It implements fully scalable fonts and has been tuned to produce nearly identical character
@@ -38,10 +38,10 @@ found at the end of this document.
 ## JavaScript Requirements
 
 Emulating PostScript is non-trivial but most of the needed functionality is available
-in relatively modern JavaScript.  The specific features needed are:
+in relatively modern JavaScript.  The basic features required are:
 
   - Uint8Array
-  - Map (for-of iteration not used)
+  - Map (*for-of* iteration not used so older JS works)
 
 If your JavaScript environment does not support those, there is no way to make this
 code work.
@@ -100,6 +100,8 @@ Most of the public methods of the bwip-js export use an options object.  Only tw
 - `bcid` : The name of the barcode type/symbol.
 - `text` : The text to encode.
 
+All remaining options are optional, although you may find some of them quite useful.
+
 The options values can be divided into two parts, bwip-js specific options and BWIPP options.
 
 The bwip-js options are:
@@ -124,7 +126,7 @@ The bwip-js options are:
 - `paddingbottom` : Sets the height of the padding area, in points, on the bottom of the barcode image. Rotates and scales with the image.
 - `backgroundcolor` : This is actually a BWIPP option but is better handled by the bwip-js drawing code.  Takes either a hex RRGGBB or hex CCMMYYKK string value. 
 
-All other options are BWIPP specific. You will need to consult the
+All remaining options are BWIPP specific. You will need to consult the
 [BWIPP documentation](https://github.com/bwipp/postscriptbarcode/wiki)
 to determine what options are available for each barcode type.
 
