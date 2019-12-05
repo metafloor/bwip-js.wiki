@@ -1,5 +1,5 @@
 
-Consider this is an experimental feature as `stb_truetype.js` has not been tested extensively with fonts outside of the OCR-A, OCR-B and Inconsolata fonts provided in this project.  Definitely do not use a font with codepoints outside of the Unicode BMP or with UTF-16 surrogate pairs.
+Consider this is an experimental feature as `stb_truetype.js` has not been tested extensively with fonts other than those provided in this project.  Definitely do not use a font that contains codepoints outside of the Unicode BMP.
 
 From the [[Methods Reference]]:
 
@@ -50,6 +50,7 @@ try {
 		scale:       3,
 		height:      10,
                 textfont:    'INCONS',    // Use the custom font
+              //textsize:    10,          // Adjust if necessary
 		includetext: true,        // Must always set to display text
 		textxalign:  'center',    // Provides the best formatting
 	});
