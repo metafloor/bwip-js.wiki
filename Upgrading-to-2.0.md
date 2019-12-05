@@ -15,11 +15,11 @@ These changes, especially the UMD structure, had a large impact on the public in
 The number of scripts you need to include has dropped to one, either the full source version:
 
 ```
-<script type="text/javascript" src="url-path-to-/bwip-js/dist/bwipjs.js"></script>
+<script type="text/javascript" src="url-path-to-/bwip-js/dist/bwip-js.js"></script>
 ```
 Or the minified version:
 ```
-<script type="text/javascript" src="url-path-to-/bwip-js/dist/bwipjs-min.js"></script>
+<script type="text/javascript" src="url-path-to-/bwip-js/dist/bwip-js-min.js"></script>
 ```
 
 The script adds a single global object called `bwipjs`.  See `demo.html` for detailed usage.  See the main README for a full example.
