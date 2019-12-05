@@ -43,10 +43,10 @@ bwipjs.toCanvas(canvas, options)
 bwipjs.toCanvas(options, canvas)
 ```
 
-Uses the built-in graphics drawing, identical to node.js rendering.
+Uses the built-in graphics drawing. Identical to node.js `toBuffer()` rendering.
 
   - `canvas` can be an HTMLCanvasElement or an ID string or unique selector string.
-  - `options` are an bwip-js/BWIPP options object.
+  - `options` are a bwip-js/BWIPP options object.
 
 This function is synchronous and throws on error.
 
@@ -122,7 +122,7 @@ To use a custom loaded font in your barcode images, you must set the `font-name`
 
 `addontextfont` is only used for ISBN, ISMN, and ISSN barcodes.  By default, they are rendered with OCR-A.
 
-You can adjust the size of the font that BWIPP calls for via the options:
+You can adjust the size of the font that BWIPP uses via the options:
 
   - `textsize`
   - `addontextsize`
