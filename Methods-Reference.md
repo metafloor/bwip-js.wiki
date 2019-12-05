@@ -1,11 +1,4 @@
 
-## Static Properties
-
-```
-bwipjs.VERSION
-bwipjs.BWIPP.VERSION
-```
-
 ## bwipjs.request()
 
 **Usage**
@@ -117,25 +110,42 @@ See [Notes on the Raw BWIPP Data](https://github.com/metafloor/bwip-js/wiki/Note
 bwipjs.loadFont(font-name, width-mult, height-mult, buffer)
 ```
 
-  - `font-name` : The name of the font, as known to BWIPP.
+  - `font-name` : The name of the font.
   - `width-mult` : 
   - `height-mult` : Used to adjust the width and height of the font to better match BWIPP font metrics.  A value of 100 means no adjustment.  A value less than 100 will decrease the dimension.  A value greater than 100 will increase the dimension.
   - `buffer` : Can be a node.js Buffer, a Uint8Array, or a base64 encoded string that contains the font file data.
 
-To use a custom loaded font in your barcode images, you must provide the `font-name` specified in this call to the following BWIPP options:
+To use a custom loaded font in your barcode images, you must set the `font-name` on the following BWIPP options:
 
   - `textfont`
   - `addontextfont`
 
-`addontextfont` is only used for ISBN, ISMN, and ISSN barcodes.
+`addontextfont` is only used for ISBN, ISMN, and ISSN barcodes.  By default, they are rendered with OCR-A.
 
-You can adjust the size of the font that BWIPP uses via the options:
+You can adjust the size of the font that BWIPP calls for via the options:
 
   - `textsize`
   - `addontextsize`
 
 The size values are in points.
 
+## Static Properties
 
+```
+bwipjs.VERSION
+bwipjs.BWIPP.VERSION
+```
+
+## To Be Documented (bwip-js Internals)
+
+```
+bwipjs.BWIPJS
+bwipjs.BWIPP
+bwipjs.STBTT
+bwipjs.FontLib
+bwipjs.DrawingBuiltin(options)
+bwipjs.DrawingCanvas(options, canvas)
+bwipjs.DrawingZlibPng(options)
+```
 
 
