@@ -95,14 +95,12 @@ For details on how to use this service, see [[Online Barcode API]].
 
 ## Working With bwip-js Methods
 
-All of the public methods on the `bwipjs` object use an options object.  Only two
-values are required:
+Most of the public methods of the bwip-js export use an options object.  Only two values are required:
 
 - `bcid` : The name of the barcode type/symbol.
 - `text` : The text to encode.
 
-All other values are optional, with most having useful defaults.  
-The options can be divided into two parts, bwip-js specific options and BWIPP options.
+The options values can be divided into two parts, bwip-js specific options and BWIPP options.
 
 The bwip-js options are:
 
