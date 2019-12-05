@@ -23,8 +23,8 @@ function DrawingExample(opts, canvas) {
     let compound = null;
 
     return {
-        // The return value is a two-element array with the scale-x and scale-y
-        // values adjusted as desired.
+        // Adjust scale.  The return value is a two-element array with the 
+        // scale-x and scale-y values adjusted as desired.
         //
         // For this example, we want fractions of pixels for x,y, so do nothing.
         // The builtin drawing returns [ floor(sx), floor(sy) ] to ensure all
