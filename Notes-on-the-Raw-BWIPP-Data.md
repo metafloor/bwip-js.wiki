@@ -1,4 +1,4 @@
-Version 2 of bwip-js includes the ability to extract the low-level BWIPP data that is used to generate a barcode image.  The following are some notes on this feature.
+bwip-js includes the ability to extract the low-level BWIPP data that is used to generate a barcode image.  The following are some notes on this feature.
 
 The examples below were generated using nodejs and the file `examples/raw.js` found under the bwip-js directory.  To understand the output, let's look at the returned data for a code128 barcode:
 
@@ -68,7 +68,7 @@ For 2D barcodes, the values returned will be:
   - `width` : How wide the symbol should be drawn, in inches.
   - `height` : How high the symbol should be drawn, in inches.
 
-The length of the `pixs` array will always equal to `pixx * pixy`.
+The length of the `pixs` array will always equal `pixx * pixy`.
 
 The `width` and `height` define the minimum symbol size (per the symbol's spec).  That is a little cumbersome and I prefer to use those values to define the shape (ratio between width and height) of each module.  For example, take the qrcode example above.  The interesting values are:
 
