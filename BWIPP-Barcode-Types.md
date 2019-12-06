@@ -40,6 +40,8 @@ description.
 | datalogic2of5 | Datalogic 2 of 5 |
 | datamatrix | Data Matrix |
 | datamatrixrectangular | Data Matrix Rectangular |
+| datamatrixrectangularextension | Data Matrix Rectangular Extension |
+| dotcode | DotCode |
 | ean13 | EAN-13 |
 | ean13composite | EAN-13 Composite |
 | ean14 | GS1-14 |
@@ -76,6 +78,7 @@ description.
 | japanpost | Japan Post 4 State Customer Code |
 | kix | Royal Dutch TPG Post KIX |
 | leitcode | Deutsche Post Leitcode |
+| mailmark | Royal Mail Mailmark |
 | matrix2of5 | Matrix 2 of 5 |
 | maxicode | MaxiCode |
 | micropdf417 | MicroPDF417 |
@@ -99,6 +102,7 @@ description.
 | symbol | Miscellaneous symbols |
 | telepen | Telepen |
 | telepennumeric | Telepen Numeric |
+| ultracode | Ultracode |
 | upca | UPC-A |
 | upcacomposite | UPC-A Composite |
 | upce | UPC-E |
@@ -106,4 +110,5 @@ description.
 
 This list was automatically generated from:
 
-> Barcode Writer in Pure PostScript - Version 2017-06-09
+> Barcode Writer in Pure PostScript - Version 2019-11-08
+
