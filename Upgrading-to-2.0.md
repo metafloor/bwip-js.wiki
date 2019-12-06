@@ -1,14 +1,14 @@
 The 2.0 release brings some much needed code changes:
 
 - UMD single file distribution for both the browser and nodejs.
-- New font rendering that does not rely on enscriptem-compiled FreeType or bitmapped glyphs.
+- New font rendering that does not rely on emscripten-compiled FreeType or bitmapped glyphs.
 - Embedded OCR-A and OCR-B fonts.  No more async XHR requirements.
 - Drawing to a canvas is now synchronous.
 - Promise or callback interface for async operations.
 - Pluggable drawing interface.
 - Ability to retrieve the "raw" encoding data directly from the PostScript code.
 
-These changes, especially the UMD structure, had a large impact on the public interface and will require some minor changes to your code.
+These changes, especially the UMD structure, had a significant impact on the public interface and will require some minor changes to your code.
 
 ## Generic Browser Usage
 
@@ -53,9 +53,9 @@ Note the `toCanvas` method name.  See the main README for more details.
 
 ## Nodejs Usage
 
-The `bwipjs.toBuffer()` interface has not changed.
+The `bwipjs.toBuffer()` interface has not changed (although it will now return a Promise if you omit the callback).
 
-The http request/response handler has changed, and is now called by name.  The old code used:
+The http request/response handler is now called by name.  The old code used:
 
 ```
     bwipjs(req, res);
@@ -69,6 +69,6 @@ The method name `request` is now needed:
 
 ## Electron
 
-If you were using the public `bwipjs.toBuffer()` interface, there are no required changes.
+If you were using the public `bwipjs.toBuffer()` interface, there are no required changes.  As above, if you omit the callback, a Promise will now be returned.
 
 
