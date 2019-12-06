@@ -1,4 +1,4 @@
-Welcome to the bwipjs wiki.
+Welcome to the bwip-js wiki.
 
 The version 2 release is nearing completion.  See:
 
