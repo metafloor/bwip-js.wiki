@@ -10,8 +10,8 @@ found at the end of this document.
 > Version 2.0 introduces a new font rendering module based on the code at
 > [stb_truetype.h](https://github.com/nothings/stb/blob/master/stb_truetype.h).
 > This port was manually converted from the original C source and is both small and fast.
-> It implements fully scalable fonts and has been tuned to produce nearly identical character
-> metrics as FreeType.  The new library is usable in both Node.js and modern browsers.
+> It implements scalable, anti-aliased fonts and has been tuned to produce nearly identical
+> character metrics as FreeType.  The new library is usable in both Node.js and modern browsers.
 >
 > The emscripten compiled freetype.js and the bitmapped fonts used in prior versions have
 > been removed from this project.  Likewise, the extra steps needed to get the bitmapped
@@ -100,7 +100,7 @@ Most of the public methods of the bwip-js export use an options object.  Only tw
 - `bcid` : The name of the barcode type/symbol.
 - `text` : The text to encode.
 
-All remaining options are optional, although you may find some of them quite useful.
+All remaining options are optional, though you may find some quite useful.
 
 The options values can be divided into two parts, bwip-js specific options and BWIPP options.
 
@@ -112,10 +112,10 @@ The bwip-js options are:
 
 - `rotate` : Allows rotating the image to one of the four orthogonal orientations.  A string value.  Must be one of:
 
-    * `'N'` : Normal (not rotated).  The default.
-    * `'R'` : Clockwise (right) 90 degree rotation.
-    * `'L'` : Counter-clockwise (left) 90 degree rotation.
-    * `'I'` : Inverted 180 degree rotation.
+    - `'N'` : Normal (not rotated).  The default.
+    - `'R'` : Clockwise (right) 90 degree rotation.
+    - `'L'` : Counter-clockwise (left) 90 degree rotation.
+    - `'I'` : Inverted 180 degree rotation.
 
 - `padding` : Shorthand for setting `paddingtop`, `paddingleft`, `paddingright`, and `paddingbottom`.
 - `paddingwidth` : Shorthand for setting `paddingleft` and `paddingright`.
@@ -126,7 +126,7 @@ The bwip-js options are:
 - `paddingbottom` : Sets the height of the padding area, in points, on the bottom of the barcode image. Rotates and scales with the image.
 - `backgroundcolor` : This is actually a BWIPP option but is better handled by the bwip-js drawing code.  Takes either a hex RRGGBB or hex CCMMYYKK string value. 
 
-All remaining options are BWIPP specific. You will need to consult the
+For the BWIPP specific options, you will need to consult the
 [BWIPP documentation](https://github.com/bwipp/postscriptbarcode/wiki)
 to determine what options are available for each barcode type.
 
@@ -153,15 +153,15 @@ The script adds a single `bwipjs` global object.  To draw a barcode to a canvas:
 ```javascript
 try {
   bwipjs.toCanvas('mycanvas', {
-		bcid:        'code128',       // Barcode type
-		text:        '0123456789',    // Text to encode
-		scale:       3,               // 3x scaling factor
-		height:      10,              // Bar height, in millimeters
-		includetext: true,            // Show human-readable text
-		textxalign:  'center',        // Always good to set this
-	});
+        bcid:        'code128',       // Barcode type
+        text:        '0123456789',    // Text to encode
+        scale:       3,               // 3x scaling factor
+        height:      10,              // Bar height, in millimeters
+        includetext: true,            // Show human-readable text
+        textxalign:  'center',        // Always good to set this
+    });
 } catch (e) {
-	// `e` may be a string or Error object
+    // `e` may be a string or Error object
 }
 ```
 
@@ -182,10 +182,10 @@ to get a data URL. For example:
 ```javascript
 let canvas = document.createElement('canvas');
 try {
-	bwipjs.toCanvas(canvas, options);
-	document.getElementById(myimg).src = canvas.toDataURL('image/png');
+    bwipjs.toCanvas(canvas, options);
+    document.getElementById(myimg).src = canvas.toDataURL('image/png');
 } catch (e) {
-	// `e` may be a string or Error object
+    // `e` may be a string or Error object
 }
 ```
 
@@ -212,7 +212,7 @@ class App extends Component {
             textxalign:  'center',        // Always good to set this
         });
     } catch (e) {
-		// `e` may be a string or Error object
+        // `e` may be a string or Error object
     }
   }
   render() {
@@ -246,7 +246,7 @@ const http   = require('http');
 const bwipjs = require('bwip-js');
 
 // This shows how to load the Inconsolata font, supplied with the bwip-js distribution.
-// The path to your fonts will likely be different.
+// The path to your fonts will be different.
 //bwipjs.loadFont('Inconsolata', 100, 108,
 //      require('fs').readFileSync('./fonts/Inconsolata.otf', 'binary'));
 
@@ -311,12 +311,12 @@ bwipjs.toBuffer({
         includetext: true,            // Show human-readable text
         textxalign:  'center',        // Always good to set this
     })
-	.then(png => {
+    .then(png => {
         // `png` is a Buffer as in the example above
-	})
-	.catch(err => {
-		// `err` may be a string or Error object
-	});
+    })
+    .catch(err => {
+        // `err` may be a string or Error object
+    });
 ```
 
 ## Electron Example
@@ -342,13 +342,13 @@ file for a basic, single window app:
   <script>
     var bwipjs = require('bwip-js');
     bwipjs.toBuffer({ bcid:'qrcode', text:'0123456789' }, function (err, png) {
-		if (err) {
-		  document.getElementById('output').textContent = err;
-		} else {
-		  document.getElementById('myimg').src = 'data:image/png;base64,' +
+        if (err) {
+          document.getElementById('output').textContent = err;
+        } else {
+          document.getElementById('myimg').src = 'data:image/png;base64,' +
                                                  png.toString('base64');
-		}
-	  });
+        }
+      });
   </script>
 </html>
 ```
@@ -378,11 +378,11 @@ There are two demonstration html apps located in the root bwip-js directory:
 
   - `demo.html` is a full featured demonstation of bwip-js barcode rendering.
     It uses bwip-js' built-in graphics to draw to a canvas.  The images produced
-	will match pixel-for-pixel with the images produced by node.js.
+    will match pixel-for-pixel with the images produced by node.js.
   - `examples/svg.html` is an example of how to use bwip-js with your own
     drawing methods.  It converts the drawing commands to the equivalent SVG.
-	When the drawing is complete, the SVG is both rendered on the screen and
-	displayed as text.
+    When the drawing is complete, the SVG is both rendered on the screen and
+    displayed as text.
 
 Both demos can be run directly from a modern browser using the `file://` scheme.
 
