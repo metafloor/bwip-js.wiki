@@ -26,7 +26,7 @@ function DrawingExample(opts, canvas) {
         // Adjust scale.  The return value is a two-element array with the 
         // scale-x and scale-y values adjusted as desired.
         //
-        // For this example, we want fractions of pixels for x,y, so do nothing.
+        // For this example, we want fractions of pixels, so do nothing.
         // The builtin drawing returns [ floor(sx), floor(sy) ] to ensure all
         // bars and spaces are sized uniformly.
         //
@@ -35,8 +35,16 @@ function DrawingExample(opts, canvas) {
         scale(sx, sy) {
             return null;
         },
-        // Measure text.  This and scale() are the only drawing primitives that
-        // are called before init().
+        // Adjust x,y coordinates. The return value is a two-element array with the 
+        // x and y values adjusted as desired.
+        //
+        // For this example, we want fractions of pixels, so do nothing.
+        // The built-in drawing returns [ floor(x), floor(y) ].
+        coords(x, y) {
+            return null;
+        },
+        // Measure text.  measure(), scale(), and coords() are the only drawing primitives
+        // called before init().
         //
         // `font` is the font name, typically Helvetica, Courier or OCR-A.
         // The bwip-js builtin drawing maps both Helvetica and Courier to OCR-B.
