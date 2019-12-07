@@ -247,7 +247,7 @@ const bwipjs = require('bwip-js');
 
 // This shows how to load the Inconsolata font, supplied with the bwip-js distribution.
 // The path to your fonts will be different.
-//bwipjs.loadFont('Inconsolata', 100, 108,
+//bwipjs.loadFont('Inconsolata', 100,
 //      require('fs').readFileSync('./fonts/Inconsolata.otf', 'binary'));
 
 http.createServer(function(req, res) {
