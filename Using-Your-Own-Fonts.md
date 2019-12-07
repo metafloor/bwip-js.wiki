@@ -1,5 +1,5 @@
 
-Consider this is an experimental feature as `stb_truetype.js` has not been tested extensively with fonts other than those provided in this project.  Definitely do not use a font that contains codepoints outside of the Unicode BMP.
+Consider this is an experimental feature as `stb_truetype.js` has not been tested extensively with fonts other than those provided in this project.  Definitely do not use a font that contains codepoints outside the Unicode BMP.
 
 From the [[Methods Reference]]:
 
