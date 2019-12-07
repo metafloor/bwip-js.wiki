@@ -5,15 +5,20 @@ From the [[Methods Reference]]:
 
 **Usage**
 ```
-bwipjs.loadFont(font-name, width-mult, height-mult, buffer)
+bwipjs.loadFont(font-name, font-data)
+bwipjs.loadFont(font-name, size-mult, font-data)
+bwipjs.loadFont(font-name, height-mult, width-mult, font-data)
 ```
 
   - `font-name` : The name of the font.
-  - `width-mult` : 
-  - `height-mult` : Used to adjust the width and height of the font to better match BWIPP font metrics.  A value of 100 means no adjustment.  A value less than 100 will decrease the dimension.  A value greater than 100 will increase the dimension.
-  - `buffer` : Can be a node.js Buffer, a Uint8Array, or a base64 encoded string that contains the font file data.
+  - `size-mult` : Sets the `height-mult` and `width-mult` to the same value.
+  - `height-mult` : 
+  - `width-mult` : Used to adjust the height and width of the font to better match BWIPP font metrics.  A value of 100 means no adjustment.  A value less than 100 will decrease the dimension.  A value greater than 100 will increase the dimension.
+  - `font-data` : Can be a node.js Buffer, a Uint8Array, or a base64 encoded string that contains the font file data.
 
-To use a custom loaded font in your barcode images, you must set the `font-name` on the following BWIPP options:
+If the `*-mult` values are omitted, the font is rendered at its natural size.
+
+To use a custom loaded font in your barcode images, set the `font-name` on the following BWIPP options:
 
   - `textfont`
   - `addontextfont`
