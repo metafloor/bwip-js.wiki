@@ -35,14 +35,6 @@ function DrawingExample(opts, canvas) {
         scale(sx, sy) {
             return null;
         },
-        // Adjust x,y coordinates. The return value is a two-element array with the 
-        // x and y values adjusted as desired.
-        //
-        // For this example, we want fractions of pixels, so do nothing.
-        // The built-in drawing returns [ floor(x), floor(y) ].
-        coords(x, y) {
-            return null;
-        },
         // Measure text.  measure(), scale(), and coords() are the only drawing primitives
         // called before init().
         //
