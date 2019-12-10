@@ -35,7 +35,7 @@ function DrawingExample(opts, canvas) {
         scale(sx, sy) {
             return null;
         },
-        // Measure text.  measure(), scale(), and coords() are the only drawing primitives
+        // Measure text.  measure() and scale() are the only drawing primitives
         // called before init().
         //
         // `font` is the font name, typically Helvetica, Courier or OCR-A.
