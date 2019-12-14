@@ -32,6 +32,8 @@ You can adjust the size of the font that BWIPP uses via the options:
 
 The size values are in points.
 
+## Example Code
+
 Sample node.js code to load a font:
 
 ```javascript
@@ -49,7 +51,7 @@ Once you have a font loaded, call it out using the BWIPP option `textfont`:
 
 ```
 try {
-  bwipjs.toCanvas('mycanvas', {
+  let cvs = bwipjs.toCanvas('mycanvas', {
 		bcid:        'code128',
 		text:        '0123456789',
 		scale:       3,
