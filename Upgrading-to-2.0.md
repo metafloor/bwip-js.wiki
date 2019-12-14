@@ -43,7 +43,8 @@ Your new code will be structured as:
 import bwipjs from 'bwip-js';
 ...
 try {
-    bwipjs.toCanvas('mycanvas', options);
+    // The return value is the actual canvas element
+    let cvs = bwipjs.toCanvas('mycanvas', options);
 } catch (e) {
    ...
 }
