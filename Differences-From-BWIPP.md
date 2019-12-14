@@ -43,7 +43,7 @@ A second difference between BWIPP and bwip-js rendering occurs with the
 inconsistent.  For some bar code types, the background color extends into the
 human readable text, and for others, it does not.  bwip-js
 does not implement BWIPP's background color handling (it is commented out in the PostScript rendering logic).
-Instead, the front-end interfaces explicitly override the option and extend
+Instead, the pluggable drawing interfaces override the option and extend
 the background color to cover the entire image, including all human readable text.
 
 The first/left image in each pair is from BWIPP using ghostscript, the second from
@@ -86,27 +86,19 @@ The conversion will also throw an error if the value represented by the three di
 One additional benefit from this approach is the `parse` logic in the BWIPP code (which appears multiple times) is
 removed prior to cross-compiling, reducing code size.
 
-## Custom Renderers
+## Modified/Custom Renderers
 
-The three BWIPP renderers `renlinear`, `renmatrix` and `renmaximatrix` have been replaced by versions customized
-for bwip-js.  Specifically, all three previously used postscript `eval` semantics to convert a color string in either
+All three BWIPP renderers use postscript `eval` semantics to convert a color string in either
 `rrggbb` or `ccmmyykk` format to its binary form.  Supporting this option required specialized code to be
 added to bwip-js.  By replacing the evals (and the `setanycolor` function bodies) with an internal `setcolor`
-operator, a considerable amount of code was eliminated (with a minor improvement in performance as well).
+operator, a considerable amount of code was eliminated.
 
-As mentioned above, the `backgroundcolor` option was also eliminated from the three renderers, reducing code size
-by a small margin.
+As mentioned above, the `backgroundcolor` option was eliminated from the three renderers and replaced with code in the pluggable drawing interface.
 
-The `renmatrix` renderer is based on an older version of BWIPP.  The older version used the postscript `imagemask`
-operator to render the 2D patterns.  This was fine for bwip-js as the implementation simply scaled each pixel in
-the mask proportionally.
-Other users of BWIPP had problems with `imagemask` as their postscript environments would use an image scaling
-algorithm that produced "fuzzy" images.  The latter version in BWIPP draws each "dot" in the 2D bar codes as 
-distinct graphics paths followed by a fill, which caused a major performance hit in bwip-js.
+`renlinear` has been modified to use the OCR-B characters `<` and `>` as the guard elements for EAN barcodes.
 
-The most significant change by far is in the `renmaximatrix` code.  This renderer is completely custom to bwip-js.
-The original renderer drew hexagons and circles to render the maxicode symbol.  This required a significant amount
-of supporting code that was only used by this one renderer.  And to be perfectly honest, the code did a lousy job
-drawing those hexagons and circles.  To draw them with high precision would require an amount of code totally out
-of proportion to need.
+Otherwise, `renlinear` and `renmatrix` use the actual BWIPP rendering logic.
+
+`renmaximatrix` is completely custom to bwip-js.  It has been replaced by a javascript implementation that is optimized to produce symmetric, aliased (monochrome) hexagons and bullseye rings.
+
  
