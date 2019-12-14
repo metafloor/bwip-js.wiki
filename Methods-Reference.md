@@ -48,6 +48,8 @@ Uses the built-in graphics drawing. Identical to node.js `toBuffer()` rendering.
   - `canvas` can be an HTMLCanvasElement or an ID string or unique selector string.
   - `options` are a bwip-js/BWIPP options object.
 
+The return value from `toCanvas()` is the actual HTMLCanvasElement.
+
 This function is synchronous and throws on error.
 
 Browser usage only.
