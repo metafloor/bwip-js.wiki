@@ -98,8 +98,7 @@ function DrawingExample(opts, canvas) {
             ctx.translate(tx[1], tx[2]);
             ctx.rotate(tx[3] * Math.PI);
         },
-        // Unconnected stroked lines are used to draw the bars in linear barcodes;
-        // and the border around a linear barcode (e.g. ITF-14)
+        // Unconnected stroked lines are used to draw the bars in linear barcodes.
         // No line cap should be applied.  These lines are always orthogonal.
         line(x0, y0, x1, y1, linew, rgb) {
             ctx.beginPath();
@@ -177,7 +176,8 @@ function DrawingExample(opts, canvas) {
             ctx.fillText(str, x / sx, y);
             ctx.restore();
         },
-        // Called after all drawing is complete.  For this example, nothing to do.
+        // Called after all drawing is complete.  The return value from this function
+        // is the return value for `bwipjs.render()`.
         end() {
         },
     };
