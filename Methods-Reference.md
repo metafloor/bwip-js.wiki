@@ -71,9 +71,8 @@ try {
 	// drawing code.
 	bwipjs.fixupOptions(opts);
 
-	// The drawing needs FontLib
-	var drawing = DrawingSVG(opts, bwipjs.FontLib);
-	bwipjs.render(opts, drawing);
+	// The SVG drawing needs FontLib
+	var svg = bwipjs.render(opts, DrawingSVG(opts, bwipjs.FontLib));
 } catch (e) {
 }
 ```
