@@ -38,11 +38,10 @@ function DrawingExample(opts, canvas) {
         // Measure text.  measure() and scale() are the only drawing primitives
         // called before init().
         //
-        // `font` is the font name, typically Helvetica, Courier or OCR-A.
-        // The bwip-js builtin drawing maps both Helvetica and Courier to OCR-B.
+        // `font` is the font name, typically OCR-B or OCR-A.
         //
-        // The build tools pre-process the PostScript and change the text above
-        // the ISBN, ISMN, ISSN barcodes to default to OCR-A.
+        // Only the text above the ISBN, ISMN, ISSN barcodes default to OCR-A.
+        // All other text defaults to OCR-B.
         //
         // The user can explicitly change the font name via the BWIPP text options.
         //
@@ -160,9 +159,9 @@ function DrawingExample(opts, canvas) {
         // `y` is the baseline.
         // `font` is an object with properties { name, width, height, dx }
         //
-        // `name` will be the same as the font name in `measure()`.
-        // `width` and `height` are the font cell size.
-        // `dx` is extra space requested between characters (usually zero).
+        // `font.name` will be the same as the font name in `measure()`.
+        // `font.width` and `font.height` are the font cell size.
+        // `font.dx` is extra space requested between characters (usually zero).
         //
         // This code ignores the inter-character spacing to keep it simple.
         text(x, y, str, rgb, font) {
