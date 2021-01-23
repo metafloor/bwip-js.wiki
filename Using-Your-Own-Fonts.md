@@ -50,8 +50,7 @@ In a browser, how you get the binary font file is dependent on your web framewor
 Once you have a font loaded, call it out using the BWIPP option `textfont`:
 
 ```
-try {
-  let cvs = bwipjs.toBuffer({
+bwipjs.toBuffer({
         bcid:        'code128',
         text:        '0123456789',
         scale:       3,
@@ -60,15 +59,14 @@ try {
       //textsize:    10,          // Adjust as necessary
         includetext: true,        // Must always set to display text
         textxalign:  'center',    // Provides the best text formatting
+    }, function (err, png) {
+        if (err) {
+            // `err` may be a string or Error object
+        } else {
+            // `png` is a Buffer
+            // png.length           : PNG file length
+            // png.readUInt32BE(16) : PNG image width
+            // png.readUInt32BE(20) : PNG image height
+        }
     });
-} catch (err, png) {
-    if (err) {
-        // `err` may be a string or Error object
-    } else {
-        // `png` is a Buffer
-        // png.length           : PNG file length
-        // png.readUInt32BE(16) : PNG image width
-        // png.readUInt32BE(20) : PNG image height
-    }
-}
 ```
