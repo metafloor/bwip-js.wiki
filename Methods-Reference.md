@@ -90,12 +90,18 @@ This function is synchronous and throws on error.
 
 See [Annotated Example Drawing Object](https://github.com/metafloor/bwip-js/wiki/Annotated-Example-Drawing-Object).
 
-## bwipjs.raw()
+## bwipjs.raw() - version 2
+## bwipjs.toRaw() - version 3
 
 **Usage**
 ```
-bwipjs.raw(options)
+// version 2
+bwipjs.raw(options) 
 bwipjs.raw(encoder, text, opts-string)
+
+// version 3
+bwipjs.toRaw(options) 
+bwipjs.toRaw(encoder, text, opts-string)
 ```
 
 Invokes the low level BWIPP code and returns the raw encoding data.
@@ -138,15 +144,14 @@ The size values are in points.
 ## Static Properties
 
 ```
-bwipjs.VERSION
-bwipjs.BWIPP.VERSION
+bwipjs.BWIPJS_VERSION
+bwipjs.BWIPP_VERSION
 ```
 
 ## To Be Documented (bwip-js Internals)
 
 ```
 bwipjs.BWIPJS
-bwipjs.BWIPP
 bwipjs.STBTT
 bwipjs.FontLib
 bwipjs.DrawingBuiltin(options)
