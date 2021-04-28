@@ -3,9 +3,11 @@ New results will be posted when significant changes have been made to the
 cross-compiler, optimization passes, or the postscript emulation library.
 
 All runs performed on the same machine.
-Versions pre 2.0 benchmarked using Node.js v7.5.0.  
-Version 2.0+ benchmarked using nodejs v10.21.0.
-Version 3.0+ benchmarked using nodejs v14.16.1.
+
+* Versions pre 2.0 benchmarked using Node.js v7.5.0.  
+* Version 2.0+ benchmarked using nodejs v10.21.0.
+* Version 3.0+ benchmarked using nodejs v14.16.1.
+
 PC is an Intel i7-3610QM @ 2.3GHz with 16GB RAM.
 
 ### Times by Encoder
