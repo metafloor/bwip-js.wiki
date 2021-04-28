@@ -90,7 +90,7 @@ This function is synchronous and throws on error.
 
 See [Annotated Example Drawing Object](https://github.com/metafloor/bwip-js/wiki/Annotated-Example-Drawing-Object).
 
-## bwipjs.raw() - version 2
+## bwipjs.raw()
 
 **Usage**
 ```
