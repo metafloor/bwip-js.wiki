@@ -14,7 +14,7 @@ The file shown here is available in `examples/` under the root bwip-js directory
 // The signature of this factory constructor is up to you.  It is your code that
 // calls it and passes the returned drawing instance to `bwipjs.render()`.
 // See example.html.
-function DrawingExample(opts, canvas) {
+function DrawingExample(canvas) {
 
     let ctx = canvas.getContext('2d');
 
@@ -22,6 +22,8 @@ function DrawingExample(opts, canvas) {
     // We must do it explicitly with canvas.
     let compound = null;
 
+    // As of version 4, `this.options` is set to a clone of the options object
+    // prior to these methods being invoked.
     return {
         // Adjust scale.  The return value is a two-element array with the 
         // scale-x and scale-y values adjusted as desired.
@@ -64,6 +66,7 @@ function DrawingExample(opts, canvas) {
         // The dimensions are for an unrotated rendering.  Adjust as necessary.
         init(width, height) {
             // Add in the effects of padding
+            let opts = this.options;        // set by bwip-js internal renderer
             let padl = opts.paddingleft;
             let padr = opts.paddingright;
             let padt = opts.paddingtop;
