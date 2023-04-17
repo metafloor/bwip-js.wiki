@@ -17,6 +17,6 @@ $ ls -l freetype.js stbtt.js
 
 The above file size comparison is not totally fair.  `freetype.js` contains the embedded OCR fonts, which add about 60K bytes, based on the encoding used by emscripten.
 
-Run time memory usage is drastically different as well.  Emscripten pre-allocates a 16MB block of memory (as an `ArrayBuffer`) that caused issues with using bwip-js on embedded servers, while cheerp uses a traditional allocate-as-you-go memory model that has a considerably lighter footprint.
+Run time memory usage is drastically different as well.  Emscripten pre-allocates a 16MB block of memory (as an `ArrayBuffer`) that caused issues with using bwip-js on embedded servers, while the new STBTT-based code allocates on demand.
 
 
