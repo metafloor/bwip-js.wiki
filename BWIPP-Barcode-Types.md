@@ -44,7 +44,7 @@ description.
 | dotcode | DotCode |
 | ean13 | EAN-13 |
 | ean13composite | EAN-13 Composite |
-| ean14 | GS1-14 |
+| ean14 | EAN-14 |
 | ean2 | EAN-2 (2 digit addon) |
 | ean5 | EAN-5 (5 digit addon) |
 | ean8 | EAN-8 |
@@ -116,5 +116,5 @@ description.
 
 This list was automatically generated from:
 
-> Barcode Writer in Pure PostScript - Version 2024-06-18
+> Barcode Writer in Pure PostScript - Version 2025-04-19
 
