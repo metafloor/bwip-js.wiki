@@ -1,13 +1,11 @@
-The file shown here is available in `examples/` under the root bwip-js directory.
-
 ```
-// drawing-example.js
+// bwip-js/examples/drawing-example.js
 //
 // Example use of the drawing interface.  This code is for expository purposes only.
 // Using the HTML5 canvas API creates "fuzzy" barcodes which are anathema
 // to reliable scanning.
 //
-// For the methods that take a color `rgb` parameter, the value is always a 
+// For the methods that take a color `rgb` parameter, the value is always a
 // string with format RRGGBB.  Internally, BWIPP accepts both RGB and CMYK values
 // but bwip-js always converts CMYK to RGB before the drawing code sees it.
 
@@ -16,7 +14,7 @@ The file shown here is available in `examples/` under the root bwip-js directory
 // See example.html.
 function DrawingExample(canvas, opts) {
 
-    let ctx = canvas.getContext('2d');
+    let ctx = canvas.getContext('2d', { willReadFrequently:true });
 
     // PostScript transparently creates compound path regions.
     // We must do it explicitly with canvas.
@@ -38,14 +36,14 @@ function DrawingExample(canvas, opts) {
         setopts(options) {
             opts = options;
         },
-        // Adjust scale.  The return value is a two-element array with the 
+        // Adjust scale.  The return value is a two-element array with the
         // scale-x and scale-y values adjusted as desired.
         //
         // For this example, we want fractions of pixels, so do nothing.
         // The builtin drawing returns [ floor(sx), floor(sy) ] to ensure all
         // bars and spaces are sized uniformly.
         //
-        // Composite symbols cause this method to be called multiple times; be 
+        // Composite symbols cause this method to be called multiple times; be
         // consistent if you adjust the values.
         scale(sx, sy) {
             return null;
@@ -53,10 +51,11 @@ function DrawingExample(canvas, opts) {
         // Measure text.  measure() and scale() are the only drawing primitives
         // called before init().
         //
-        // `font` is the font name, typically OCR-B or OCR-A.
+        // `font` is the font name, typically Helvetica, Courier or OCR-A.
+        // The bwip-js builtin drawing maps both Helvetica and Courier to OCR-B.
         //
-        // Only the text above the ISBN, ISMN, ISSN barcodes default to OCR-A.
-        // All other text defaults to OCR-B.
+        // The build tools pre-process the PostScript and change the text above
+        // the ISBN, ISMN, ISSN barcodes to default to OCR-A.
         //
         // The user can explicitly change the font name via the BWIPP text options.
         //
@@ -70,7 +69,7 @@ function DrawingExample(canvas, opts) {
             let bbox = ctx.measureText(str);
 
             // The return is an object with properties { width, ascent, descent }.
-            // All values in pixels.  
+            // All values in pixels.
             let descent = /[Qgjpqy]/.test(str) ? 0.25 * height : 0;
             return { width:bbox.width * width / height, ascent:0.65 * height, descent:descent };
         },
@@ -161,38 +160,72 @@ function DrawingExample(canvas, opts) {
             path.ellipse(x, y, rx, ry, 0, 0, 2*Math.PI, ccw);
             compound.addPath(path);
         },
-        // PostScript's default fill rule is even-odd.
+        // PostScript's default fill rule is non-zero.
         fill(rgb) {
             if (!compound) {
                 return;
             }
             ctx.fillStyle = '#' + rgb;
-            ctx.fill(compound, 'evenodd');
+            ctx.fill(compound, 'nonzero');
             compound = undefined;
+        },
+        // Currently only used by swissqrcode.  The `polys` area is an array of
+        // arrays of points.  Each array of points is identical to the `pts`
+        // parameter passed to polygon().  The clipping rule, like the fill rule,
+        // defaults to non-zero winding.
+        clip : function(polys) {
+            ctx.save();
+
+            let region = new Path2D();
+            for (let j = 0; j < polys.length; j++) {
+                let pts = polys[j];
+                let path = new Path2D();
+                path.moveTo(pts[0][0], pts[0][1]);
+                for (let i = 1; i < pts.length; i++) {
+                    path.lineTo(pts[i][0], pts[i][1]);
+                }
+                path.closePath();
+                region.addPath(path);
+            }
+            ctx.clip(region, 'nonzero');
+        },
+        unclip : function() {
+            ctx.restore();
         },
         // Draw text.
         // `y` is the baseline.
-        // `font` is an object with properties { name, width, height, dx }
+        // `font` is an object with properties { name, width, height, rotate, dx }
         //
         // `font.name` will be the same as the font name in `measure()`.
-        // `font.width` and `font.height` are the font cell size.
+        // `font.width` and `font.height` are the font cell size, in px.
+        // `font.rotate` is the angle to rotate the text about `x,y` and is set by
+        //     the BWIPP `textdirection` and `extratextdirection` options.  One of:
+        //           0 : direction `forward` (default)
+        //          90 : direction `upward`
+        //         180 : direction `backward`
+        //         270 : direction `downward`
+        //     Note that postscript rotates anti-clockwise for positive values whereas
+        //     SVG and HTML canvas rotate clockwise.  This value uses the postscript
+        //     convention.
         // `font.dx` is extra space requested between characters (usually zero).
         //
         // This code ignores the inter-character spacing to keep it simple.
         text(x, y, str, rgb, font) {
-            let sx = font.width / font.height;
             ctx.save();
-            ctx.scale(sx, 1);
+            ctx.translate(x, y);
+            ctx.rotate(-font.rotate * Math.PI / 180);
+            ctx.scale(font.width / font.height, 1);
             ctx.font = font.height  + 'px monospace';
             ctx.fillStyle = '#' + rgb;
             ctx.textBaseline = 'alphabetic';
             ctx.textAlign = 'left';
-            ctx.fillText(str, x / sx, y);
+            ctx.fillText(str, 0, 0);
             ctx.restore();
         },
-        // Called after all drawing is complete.  The return value from this function
-        // is the return value for `bwipjs.render()`.
+        // Called after all drawing is complete.  The return value from this method
+        // is the return value from `bwipjs.render()`.
         end() {
+            // Nothing to do or return...
         },
     };
 }
