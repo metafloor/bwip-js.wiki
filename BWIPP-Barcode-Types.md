@@ -116,5 +116,5 @@ description.
 
 This list was automatically generated from:
 
-> Barcode Writer in Pure PostScript - Version 2025-10-24
+> Barcode Writer in Pure PostScript - Version 2026-03-31
 
